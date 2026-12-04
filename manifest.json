@@ -1,7 +1,7 @@
 {
   "name": "Retro o'yinlar",
   "short_name": "O'yinlar",
-  "description": "Knopkali telefon uslubidagi retro o'yinlar to'plami: Iloncha, Devor, Koptok va Jangchi kema.",
+  "description": "Knopkali telefon uslubidagi retro o'yinlar to'plami: Iloncha, Devor, Koptok, Jangchi kema va Mina qidiruvchi.",
   "lang": "uz",
   "start_url": "./",
   "scope": "./",
@@ -19,6 +19,7 @@
     { "name": "Iloncha", "url": "./iloncha/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Devor", "url": "./devor/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Koptok", "url": "./koptok/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Jangchi kema", "url": "./kema/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Jangchi kema", "url": "./kema/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mina qidiruvchi", "url": "./mina/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }
