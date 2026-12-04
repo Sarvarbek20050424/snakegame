@@ -1,7 +1,7 @@
 {
   "name": "Retro o'yinlar",
   "short_name": "O'yinlar",
-  "description": "Knopkali telefon uslubidagi retro o'yinlar to'plami: Iloncha va Devor.",
+  "description": "Knopkali telefon uslubidagi retro o'yinlar to'plami: Iloncha, Devor va Koptok.",
   "lang": "uz",
   "start_url": "./",
   "scope": "./",
@@ -17,6 +17,7 @@
   ],
   "shortcuts": [
     { "name": "Iloncha", "url": "./iloncha/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Devor", "url": "./devor/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Devor", "url": "./devor/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Koptok", "url": "./koptok/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

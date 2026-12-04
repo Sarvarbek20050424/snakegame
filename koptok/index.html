@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1d201b">
+<title>Koptok</title>
+<meta name="description" content="Koptok - sakrab yulduz yig'ish va eshikka yetish o'yini, retro LCD uslubida.">
+<!-- PWA: to'plamning umumiy manifesti va ikonkalari -->
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE:  nostalgik, quvnoq, toza.
+  IDEA:   knopkali telefon LCD ekranida dumalab-sakrab yuradigan koptok.
+  PICTURE: yon tomonga suriladigan daraja: g'isht, tikan, batut, yulduz va eshik.
+  COLOUR/TYPE: LCD #a9bf6b + piksel #1f2b12, grafit korpus; VT323 piksel shrift.
+  LAYOUT: >900px - monitor + yon panel; <=900px - ekran tepada, telefon klaviaturasi pastda.
+*/
+:root{
+  color-scheme:light dark;
+  --lcd:#a9bf6b; --lcd-hi:#b8cc7c; --lcd-lo:#8fa457; --px:#1f2b12;
+  --case:#262a24; --case-hi:#3a4036; --case-lo:#141712;
+  --page:light-dark(#c8ccbd,#0e110d); --page2:light-dark(#b4b9a6,#181c16);
+  --font:'VT323','Courier New',monospace;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
+body{
+  background:radial-gradient(120% 90% at 50% 0%,var(--page) 0%,var(--page2) 100%);
+  color:light-dark(#1d201b,#dfe6cf);font:20px/1.2 var(--font);
+  -webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #e9f5b8;outline-offset:2px}
+
+/* ---------- Qurilma ---------- */
+.device{
+  height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,23vw,330px);gap:28px;
+  padding:max(24px,env(safe-area-inset-top)) max(28px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(28px,env(safe-area-inset-left));
+}
+.monitor{display:flex;flex-direction:column;align-items:center;min-height:0}
+.bezel{
+  flex:1;width:100%;min-height:0;display:flex;flex-direction:column;border-radius:22px;padding:24px 24px 10px;
+  background:linear-gradient(160deg,var(--case-hi),var(--case) 40%,var(--case-lo));
+  box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 -2px 0 rgba(0,0,0,.4) inset,0 24px 50px -18px rgba(0,0,0,.55);
+}
+.chin{display:flex;align-items:center;justify-content:space-between;padding:10px 6px 2px;color:#8b9480;font-size:18px;letter-spacing:.06em}
+.led{width:9px;height:9px;border-radius:50%;background:#7dff6a;box-shadow:0 0 8px #7dff6a}
+.led.off{background:#d9a13b;box-shadow:0 0 8px #d9a13b}
+.stand{width:120px;height:26px;background:linear-gradient(90deg,var(--case-lo),var(--case-hi),var(--case-lo));clip-path:polygon(22% 0,78% 0,92% 100%,8% 100%)}
+.base{width:260px;height:10px;border-radius:6px 6px 3px 3px;background:linear-gradient(var(--case-hi),var(--case-lo));box-shadow:0 10px 22px -8px rgba(0,0,0,.6)}
+
+/* ---------- LCD ---------- */
+.lcd{
+  position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;border-radius:10px;padding:10px;color:var(--px);
+  background:radial-gradient(130% 110% at 30% 20%,var(--lcd-hi),var(--lcd) 55%,var(--lcd-lo));
+  box-shadow:inset 0 0 0 3px #7d9149,inset 0 8px 28px rgba(31,43,18,.45),inset 0 -4px 14px rgba(31,43,18,.2);
+}
+.lcd::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:5;border-radius:inherit;
+  background:
+    linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 32%),
+    repeating-linear-gradient(0deg,rgba(31,43,18,.05) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(31,43,18,.05) 0 1px,transparent 1px 3px);
+}
+.stage{position:relative;flex:1;min-height:0;display:grid;place-items:center;touch-action:none}
+#cv{display:block;filter:drop-shadow(2px 2px 0 rgba(31,43,18,.18))}
+
+.ov{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center;background:rgba(169,191,107,.94)}
+.ov[hidden]{display:none}
+.ov h1{margin:0;font-weight:400;font-size:clamp(52px,8vw,104px);line-height:.9;letter-spacing:.06em}
+.ov h2{margin:0 0 4px;font-weight:400;font-size:clamp(36px,5vw,64px);line-height:1}
+.ov p{margin:0;font-size:clamp(20px,2vw,26px)}
+.ov .big{font-size:clamp(40px,6vw,72px);line-height:1}
+.ov .tag{display:inline-block;background:var(--px);color:var(--lcd);padding:0 10px;margin:4px 0;animation:blink 1s steps(2) infinite}
+.menu{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;min-width:min(360px,90%)}
+.it{width:100%;min-height:44px;border:0;background:transparent;font-size:clamp(26px,2.6vw,34px);display:flex;align-items:center;justify-content:center;gap:12px;padding:2px 16px;border-radius:2px}
+.it::before{content:"\25B6";visibility:hidden;font-size:.7em}
+.it.sel{background:var(--px);color:var(--lcd)}
+.it.sel::before{visibility:visible}
+.it:disabled{opacity:.38;cursor:default}
+.recs{list-style:none;margin:6px 0;padding:0;font-size:clamp(22px,2.2vw,30px);min-width:min(380px,92%)}
+.recs li{display:grid;grid-template-columns:2ch 1fr auto;gap:12px;padding:2px 6px;border-bottom:1px dashed rgba(31,43,18,.4);text-align:left}
+.recs li span:last-child{opacity:.7}
+.hint{opacity:.7;font-size:20px!important;margin-top:10px!important}
+.hint .m{display:none}
+.art{display:grid;grid-template-columns:repeat(12,9px);gap:2px;margin:8px 0 12px}
+.art i{height:9px;background:var(--px)}
+.art i.o{background:transparent}
+.toast{position:absolute;left:50%;top:18%;transform:translateX(-50%);z-index:4;pointer-events:none;background:var(--px);color:var(--lcd);font-size:clamp(24px,3vw,40px);padding:2px 16px;opacity:0;white-space:nowrap}
+.toast.show{animation:pop 1.4s steps(6) forwards}
+@keyframes pop{0%{opacity:0}10%,80%{opacity:1}100%{opacity:0}}
+@keyframes blink{50%{opacity:.25}}
+
+/* ---------- Yon panel ---------- */
+.panel{display:flex;flex-direction:column;gap:16px;overflow:auto;padding:22px;border-radius:22px;color:#cfd8bd;background:linear-gradient(160deg,var(--case-hi),var(--case) 50%,var(--case-lo));box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 24px 50px -18px rgba(0,0,0,.55)}
+.mini{background:var(--lcd);color:var(--px);border-radius:8px;padding:12px 14px;box-shadow:inset 0 0 0 2px #7d9149,inset 0 4px 14px rgba(31,43,18,.4)}
+.mini .row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed rgba(31,43,18,.35);padding:2px 0}
+.mini .row:last-of-type{border:0}
+.mini .v{font-size:34px;line-height:1}
+.state{margin-top:6px;font-size:18px;opacity:.8}
+.pbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.pb{min-height:46px;border-radius:10px;border:0;background:linear-gradient(#4a5146,#2f342c);color:#e5edd3;font-size:20px;box-shadow:0 3px 0 #11130f,inset 0 1px 0 rgba(255,255,255,.15)}
+.pb:active{transform:translateY(2px);box-shadow:0 1px 0 #11130f}
+.panel h3{margin:0;font-weight:400;font-size:24px;color:#a9bf6b}
+.keys{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:20px}
+.keys li{display:flex;justify-content:space-between;gap:10px;align-items:center}
+kbd{display:inline-block;min-width:28px;padding:1px 7px;margin-left:3px;text-align:center;font:inherit;font-size:18px;color:#1f2b12;background:#cfd8bd;border-radius:5px;box-shadow:0 2px 0 #7e8873}
+.rules{margin:0;font-size:18px;color:#9aa58b;line-height:1.3}
+
+/* ---------- Telefon klaviaturasi ---------- */
+.pad{display:none}
+.key{
+  position:relative;border:0;border-radius:16px;min-height:48px;height:clamp(48px,7.4dvh,64px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.95;
+  background:linear-gradient(#5b6356,#3a4036);color:#eef5dc;touch-action:none;
+  box-shadow:0 4px 0 #121410,0 6px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .05s,box-shadow .05s,background .05s;
+}
+.key .n{font-size:32px}
+.key .s{font-size:16px;color:#b9c79a;letter-spacing:.04em}
+.key.act{background:linear-gradient(#66705f,#454c40)}
+.key.act .n{color:#d7ef8f}
+.key.ok{background:linear-gradient(#a9bf6b,#7f9548);color:#1f2b12}
+.key.ok .s{color:#2b3a19}
+.key.down{transform:translateY(3px);box-shadow:0 1px 0 #121410,inset 0 2px 6px rgba(0,0,0,.45);background:linear-gradient(#2f342c,#454c40)}
+.key.ok.down{background:linear-gradient(#7f9548,#a9bf6b);box-shadow:0 1px 0 #121410,0 0 18px rgba(169,191,107,.7)}
+
+/* ---------- TELEFON REJIMI ---------- */
+@media (max-width:900px){
+  .device{display:flex;flex-direction:column;gap:12px;background:linear-gradient(170deg,#2e332b,#1b1e19);
+    padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+  .panel,.stand,.base{display:none}
+  .monitor{flex:1}
+  .bezel{padding:10px 10px 4px;border-radius:18px}
+  .chin{padding:6px 4px 0;font-size:16px}
+  .lcd{padding:6px}
+  .hint .d{display:none}.hint .m{display:inline}
+  .pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;width:100%;max-width:440px;margin:0 auto;padding:4px 6px 0}
+}
+@media (max-width:900px) and (orientation:landscape) and (max-height:520px){
+  .device{flex-direction:row}
+  .pad{width:min(300px,40vw);align-content:center;gap:6px 10px}
+  .key{height:clamp(44px,18dvh,56px);min-height:44px}
+  .key .n{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){.ov .tag,.toast.show{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="device">
+
+  <section class="monitor">
+    <div class="bezel">
+      <div class="lcd">
+        <div class="stage" id="stage">
+          <canvas id="cv" aria-label="O'yin maydoni"></canvas>
+          <div class="toast" id="toast"></div>
+          <div class="ov" id="ov"></div>
+        </div>
+      </div>
+      <div class="chin"><span>KOPTOK</span><span class="led" id="led" title="Ovoz holati"></span></div>
+    </div>
+    <div class="stand"></div><div class="base"></div>
+  </section>
+
+  <!-- Yon panel: faqat kompyuter rejimida -->
+  <aside class="panel">
+    <div class="mini">
+      <div class="row"><span>OCHKO</span><span class="v" id="sc">00000</span></div>
+      <div class="row"><span>REKORD</span><span class="v" id="hi">00000</span></div>
+      <div class="row"><span>DARAJA</span><span class="v" id="lv">1/5</span></div>
+      <div class="row"><span>JON</span><span class="v" id="lf">3</span></div>
+      <div class="state" id="st">Holat: menyu</div>
+    </div>
+    <div class="pbtns">
+      <button class="pb" id="bPause">Start</button>
+      <button class="pb" id="bSnd">Ovoz</button>
+      <button class="pb" id="bMenu">Menyu</button>
+    </div>
+    <h3>Boshqaruv</h3>
+    <ul class="keys">
+      <li>Chapga / o'ngga <span><kbd>←</kbd><kbd>→</kbd></span></li>
+      <li>Sakrash <span><kbd>↑</kbd><kbd>Space</kbd></span></li>
+      <li>yoki <span><kbd>W</kbd><kbd>A</kbd><kbd>D</kbd></span></li>
+      <li>Pauza <span><kbd>P</kbd></span></li>
+      <li>Boshlash / tanlash <span><kbd>Enter</kbd></span></li>
+      <li>Menyu <span><kbd>Esc</kbd></span></li>
+      <li>Darajani qaytadan <span><kbd>R</kbd></span></li>
+      <li>Ovoz <span><kbd>M</kbd></span></li>
+    </ul>
+    <h3>Qoidalar</h3>
+    <p class="rules">Barcha yulduzlarni yig'ing - eshik ochiladi. Tikan va qo'riqchilarga tegmang. Batut baland sakratadi, bayroqcha nazorat nuqtasi. Sakrash tugmasini qisqa bossangiz - past sakraydi.</p>
+  </aside>
+
+  <!-- Knopkali telefon klaviaturasi -->
+  <nav class="pad" id="pad" aria-label="Telefon klaviaturasi">
+    <button class="key" data-k="1" aria-label="Chapga sakrash"><span class="n">1</span><span class="s">↖</span></button>
+    <button class="key act" data-k="2" aria-label="Sakrash"><span class="n">2</span><span class="s">▲</span></button>
+    <button class="key" data-k="3" aria-label="O'ngga sakrash"><span class="n">3</span><span class="s">↗</span></button>
+    <button class="key act" data-k="4" aria-label="Chapga"><span class="n">4</span><span class="s">◀</span></button>
+    <button class="key ok" data-k="5" aria-label="Sakrash yoki OK"><span class="n">5</span><span class="s">OK</span></button>
+    <button class="key act" data-k="6" aria-label="O'ngga"><span class="n">6</span><span class="s">▶</span></button>
+    <button class="key" data-k="7"><span class="n">7</span><span class="s">&nbsp;</span></button>
+    <button class="key" data-k="8"><span class="n">8</span><span class="s">&nbsp;</span></button>
+    <button class="key" data-k="9"><span class="n">9</span><span class="s">&nbsp;</span></button>
+    <button class="key" data-k="*" aria-label="Ovoz"><span class="n">*</span><span class="s">ovoz</span></button>
+    <button class="key" data-k="0" aria-label="Pauza"><span class="n">0</span><span class="s">pauza</span></button>
+    <button class="key" data-k="#" aria-label="Menyu"><span class="n">#</span><span class="s">menyu</span></button>
+  </nav>
+</div>
+
+<script>
+{
+/* =========================================================
+   1. Yordamchilar, sozlamalar, saqlash
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const cv = $('#cv'), ctx = cv.getContext('2d');
+const stage = $('#stage'), ov = $('#ov'), toastEl = $('#toast');
+const COL = { bg:'#a9bf6b', px:'#1f2b12', soft:'rgba(31,43,18,.35)', faint:'rgba(31,43,18,.08)' };
+const KEY = { rec:'koptok.rekordlar', set:'koptok.sozlamalar', prog:'koptok.daraja' };
+
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+let records = store.get(KEY.rec, []);
+if (!Array.isArray(records)) records = [];
+const settings = Object.assign({ sound:true, vibro:true }, store.get(KEY.set, {}));
+const saveSettings = () => store.set(KEY.set, settings);
+const best = () => records.length ? records[0].s : 0;
+const pad5 = n => String(n).padStart(5, '0');
+
+/* =========================================================
+   2. 8-bit tovushlar (Web Audio)
+   ========================================================= */
+let ac = null;
+function audio(){
+  if (!settings.sound) return null;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); }
+  catch { return null; }
+  return ac;
+}
+function tone(f, dur, { type='square', vol=.05, to=null, at=0 } = {}){
+  const a = audio(); if (!a) return;
+  const t = a.currentTime + at, o = a.createOscillator(), gn = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+  gn.gain.setValueAtTime(vol, t); gn.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(gn).connect(a.destination); o.start(t); o.stop(t + dur + .02);
+}
+const sfx = {
+  nav:    () => tone(880, .04, { vol:.03 }),
+  ok:     () => { tone(660, .05); tone(990, .07, { at:.05 }); },
+  jump:   () => tone(300, .12, { to:620, vol:.04 }),
+  bump:   () => tone(120, .05, { type:'triangle', vol:.06 }),
+  spring: () => tone(220, .25, { to:900, vol:.05 }),
+  star:   () => { tone(988, .05); tone(1319, .08, { at:.05 }); },
+  check:  () => [523, 784].forEach((f, i) => tone(f, .08, { at:i*.08 })),
+  open:   () => [392, 523, 659].forEach((f, i) => tone(f, .07, { at:i*.06 })),
+  die:    () => tone(500, .45, { type:'sawtooth', to:70, vol:.06 }),
+  clear:  () => [523, 659, 784, 1046, 784, 1046].forEach((f, i) => tone(f, .09, { at:i*.08 })),
+  pause:  () => tone(440, .1, { vol:.04 }),
+  over:   () => { tone(392, .2); tone(330, .2, { at:.2 }); tone(262, .45, { at:.4, type:'triangle', vol:.07 }); },
+  key:    () => tone(1320, .025, { vol:.02 })
+};
+function vib(p = 12){ if (settings.vibro && navigator.vibrate) try { navigator.vibrate(p); } catch {} }
+
+/* =========================================================
+   3. Darajalar (o'zimizning dizayn)
+   Belgilar: # g'isht, ^ tikan (pastda), v tikan (shiftda), T batut,
+   * yulduz, E qo'riqchi, C bayroqcha, D eshik, S boshlanish joyi.
+   Daraja balandligi - 12 katak; 10-11 qatorlar odatda yer.
+   ========================================================= */
+const LH = 12;
+function build(w, plan){
+  const g = Array.from({ length:LH }, () => Array(w).fill('.'));
+  const b = {
+    fill(x0, x1, y0, y1, c = '#'){ for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) g[y][x] = c; },
+    at(x, y, c){ g[y][x] = c; },
+    ground(x0, x1){ b.fill(x0, x1, 10, 11); },
+    gap(x0, x1){ b.fill(x0, x1, 10, 11, '.'); },
+    spikes(x0, x1, y = 9, c = '^'){ b.fill(x0, x1, y, y, c); },
+    stars(...pts){ pts.forEach(([x, y]) => g[y][x] = '*'); }
+  };
+  plan(b);
+  return g.map(r => r.join(''));
+}
+const LEVELS = [
+  { name:'Birinchi qadam', map: build(50, b => {
+      b.ground(0, 49); b.gap(20, 21);
+      b.at(12, 9, '#'); b.fill(30, 30, 8, 9);
+      b.stars([8, 8], [16, 7], [20, 7], [26, 8], [30, 6], [40, 7]);
+      b.at(2, 9, 'S'); b.at(24, 9, 'C'); b.at(46, 9, 'D');
+  })},
+  { name:'Tikanli yo‘l', map: build(64, b => {
+      b.ground(0, 15); b.spikes(7, 8); b.ground(19, 63);
+      b.fill(22, 25, 8, 8); b.fill(27, 29, 6, 6); b.spikes(26, 30);
+      b.at(38, 9, 'T'); b.fill(40, 44, 5, 5);
+      b.spikes(47, 48); b.fill(52, 52, 8, 9);
+      b.stars([12, 7], [23, 7], [28, 5], [42, 4], [47, 7], [55, 8]);
+      b.at(2, 9, 'S'); b.at(34, 9, 'C'); b.at(60, 9, 'D');
+  })},
+  { name:'Qo‘riqchilar', map: build(70, b => {
+      b.ground(0, 69);
+      b.at(10, 9, '#'); b.at(20, 9, '#'); b.at(14, 9, 'E');
+      b.fill(23, 23, 8, 9); b.fill(24, 30, 7, 7); b.at(27, 6, 'E');
+      b.fill(36, 52, 0, 6); b.spikes(38, 50, 7, 'v');
+      b.gap(55, 57);
+      b.at(60, 9, '#'); b.at(66, 9, '#'); b.at(63, 9, 'E');
+      b.stars([15, 7], [27, 4], [42, 9], [48, 9], [56, 7], [63, 7]);
+      b.at(2, 9, 'S'); b.at(33, 9, 'C'); b.at(68, 9, 'D');
+  })},
+  { name:'Tikan dengizi', map: build(58, b => {
+      b.ground(0, 57); b.spikes(10, 45);
+      b.fill(12, 14, 8, 8); b.fill(18, 20, 7, 7); b.fill(24, 26, 6, 6); b.at(25, 5, 'T');
+      b.fill(30, 31, 4, 4); b.fill(36, 38, 6, 6); b.fill(42, 44, 8, 8);
+      b.at(50, 9, '#'); b.fill(51, 51, 8, 9); b.fill(52, 52, 7, 9);
+      b.stars([13, 7], [19, 6], [25, 0], [30, 3], [37, 5], [43, 7]);
+      b.at(2, 9, 'S'); b.at(47, 9, 'C'); b.at(55, 9, 'D');
+  })},
+  { name:'Katta sinov', map: build(82, b => {
+      b.ground(0, 81);
+      b.at(6, 9, '#'); b.at(14, 9, '#'); b.at(10, 9, 'E');
+      b.at(17, 9, 'T'); b.fill(20, 21, 5, 9);
+      b.spikes(36, 55);
+      b.fill(38, 40, 8, 8); b.fill(43, 48, 7, 7); b.at(45, 6, 'E'); b.fill(52, 54, 8, 8);
+      b.fill(60, 72, 0, 6); b.spikes(61, 71, 7, 'v');
+      b.at(76, 9, '#');
+      b.stars([10, 7], [20, 3], [30, 8], [39, 7], [46, 4], [53, 7], [64, 9], [69, 9]);
+      b.at(2, 9, 'S'); b.at(24, 9, 'C'); b.at(57, 9, 'C'); b.at(79, 9, 'D');
+  })}
+];
+
+/* =========================================================
+   4. Fizika sozlamalari (katak birligida)
+   ========================================================= */
+const P = {
+  R: .4,          // koptok radiusi
+  GRAV: 40,       // tortishish
+  JUMP: 14,       // sakrash tezligi  (~2.4 katak balandlik)
+  CUT: 10,        // tugma qo'yib yuborilsa - past sakrash
+  SPRING: 21,     // batut (~5.5 katak)
+  MAXV: 6.5, ACC: 45, AIR: 28, FRIC: 32, FALL: 18,
+  COYOTE: .09, BUFFER: .13
+};
+const SOLID = new Set(['#', 'T']);
+
+/* =========================================================
+   5. O'yin holati
+   ========================================================= */
+let screen = 'menu';   // menu | records | settings | play | pause | clear | win | over
+let sel = 0, g = null, confirmClear = false, lastOver = null;
+let unlocked = Math.min(LEVELS.length, Math.max(1, store.get(KEY.prog, 1) | 0));
+let cell = 24, dpr = 1, viewW = 16;
+
+// Tugmalar holati: har bir tugma qaysi manbalar bosib turganini biladi (klaviatura, ekran, telefon tugmasi)
+const holds = { left:new Set(), right:new Set(), jump:new Set() };
+function press(btn, src, on){
+  const s = holds[btn];
+  if (on){ if (btn === 'jump' && !s.size && g) g.ball.buffer = P.BUFFER; s.add(src); }
+  else s.delete(src);
+}
+function releaseAll(){ Object.values(holds).forEach(s => s.clear()); }
+
+// Darajani yuklash: xaritadan obyektlarni ajratib olish
+function loadLevel(n){
+  const L = LEVELS[n - 1], map = L.map.map(r => r.split(''));
+  const lv = { n, name:L.name, w:map[0].length, grid:map, stars:[], enemies:[], checks:[], door:null, spawn:null };
+  map.forEach((r, y) => r.forEach((c, x) => {
+    if (c === '*'){ lv.stars.push({ x:x + .5, y:y + .5, got:false }); r[x] = '.'; }
+    else if (c === 'E'){ lv.enemies.push({ x:x + .5, y:y + .5, vx:2, a:0 }); r[x] = '.'; }
+    else if (c === 'C'){ lv.checks.push({ x, y, on:false }); r[x] = '.'; }
+    else if (c === 'D'){ lv.door = { x, y }; r[x] = '.'; }
+    else if (c === 'S'){ lv.spawn = { x:x + .5, y:y + 1 - P.R }; r[x] = '.'; }
+  }));
+  return lv;
+}
+
+function startLevel(n, keepScore){
+  const score = keepScore && g ? g.score : 0, lives = keepScore && g ? g.lives : 3;
+  const lv = loadLevel(n);
+  g = { ...lv, score, lives, levelScore:score, respawn:{ ...lv.spawn }, ball:null, dead:0, parts:[], camX:0, doorOpen:false, doorMsg:0, alive:true };
+  spawnBall();
+  releaseAll();
+  sfx.ok();
+  setScreen('play');
+  toast(n + '-DARAJA: ' + lv.name.toUpperCase());
+  fit();
+}
+function spawnBall(){
+  g.ball = { x:g.respawn.x, y:g.respawn.y, vx:0, vy:0, ground:false, coyote:0, buffer:0, boosted:false, ang:0, squash:0 };
+}
+
+/* =========================================================
+   6. Fizika va to'qnashuvlar
+   ========================================================= */
+function tile(x, y){
+  if (x < 0 || x >= g.w) return '#';            // daraja chetlari - devor
+  if (y < 0 || y >= LH) return '.';
+  return g.grid[y][x];
+}
+const solid = (x, y) => SOLID.has(tile(x, y));
+
+// Koptok kvadratining (2R) qaysi kataklarga tegishini tekshirish
+function hitSolid(b){
+  const x0 = Math.floor(b.x - P.R), x1 = Math.floor(b.x + P.R - 1e-6);
+  const y0 = Math.floor(b.y - P.R), y1 = Math.floor(b.y + P.R - 1e-6);
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (solid(x, y)) return { x, y };
+  return null;
+}
+
+function physics(dt){
+  const b = g.ball;
+  const dir = (holds.right.size ? 1 : 0) - (holds.left.size ? 1 : 0);
+
+  // Gorizontal harakat: tezlanish va ishqalanish
+  if (dir){ b.vx += dir * (b.ground ? P.ACC : P.AIR) * dt; b.vx = Math.max(-P.MAXV, Math.min(P.MAXV, b.vx)); }
+  else { const f = (b.ground ? P.FRIC : 6) * dt; b.vx = Math.abs(b.vx) <= f ? 0 : b.vx - Math.sign(b.vx) * f; }
+
+  // Sakrash: "coyote" vaqti va oldindan bosilgan tugma buferi
+  b.coyote = b.ground ? P.COYOTE : b.coyote - dt;
+  b.buffer -= dt;
+  if (b.buffer > 0 && b.coyote > 0){ b.vy = -P.JUMP; b.buffer = 0; b.coyote = 0; b.ground = false; b.boosted = false; sfx.jump(); }
+  if (!holds.jump.size && !b.boosted && b.vy < -P.CUT) b.vy = -P.CUT;   // qisqa bosish - past sakrash
+  if (b.vy >= 0) b.boosted = false;
+
+  b.vy = Math.min(P.FALL, b.vy + P.GRAV * dt);
+
+  // X o'qi bo'yicha siljish
+  b.x += b.vx * dt;
+  let h = hitSolid(b);
+  if (h){ b.x = b.vx > 0 ? h.x - P.R : h.x + 1 + P.R; if (Math.abs(b.vx) > 4) sfx.bump(); b.vx = 0; }
+
+  // Y o'qi bo'yicha siljish
+  b.y += b.vy * dt; b.ground = false;
+  h = hitSolid(b);
+  if (h){
+    if (b.vy > 0){
+      b.y = h.y - P.R;
+      if (tile(h.x, h.y) === 'T'){ b.vy = -P.SPRING; b.boosted = true; b.squash = 1; sfx.spring(); vib(25); }
+      else {
+        if (b.vy > 9){ b.squash = Math.min(1, b.vy / 18); sfx.bump(); }
+        b.vy = b.vy > 9 ? -b.vy * .25 : 0;           // qattiq tushganda biroz sakrab ketadi
+        b.ground = true;
+      }
+    } else { b.y = h.y + 1 + P.R; b.vy = 0; sfx.bump(); }
+  }
+  b.ang += b.vx * dt / P.R;
+  b.squash = Math.max(0, b.squash - dt * 5);
+
+  // Pastga tushib ketsa - jon ketadi
+  if (b.y > LH + 2) return die();
+
+  // Tikanlar (ozroq kichraytirilgan to'qnashuv qutisi - adolatli bo'lishi uchun)
+  const r = P.R * .8;
+  for (let y = Math.floor(b.y - r); y <= Math.floor(b.y + r); y++)
+    for (let x = Math.floor(b.x - r); x <= Math.floor(b.x + r); x++){
+      const t = tile(x, y);
+      if (t !== '^' && t !== 'v') continue;
+      const top = t === '^' ? y + .45 : y, bot = t === '^' ? y + 1 : y + .55;
+      if (b.x + r > x + .1 && b.x - r < x + .9 && b.y + r > top && b.y - r < bot) return die();
+    }
+
+  // Qo'riqchilar
+  for (const e of g.enemies) if (Math.hypot(e.x - b.x, e.y - b.y) < .72) return die();
+
+  // Yulduzlar
+  for (const s of g.stars) if (!s.got && Math.hypot(s.x - b.x, s.y - b.y) < .65){
+    s.got = true; g.score += 50; sfx.star(); vib(15); burst(s.x, s.y, 6);
+    if (g.stars.every(q => q.got)){ g.doorOpen = true; sfx.open(); toast('ESHIK OCHILDI!'); }
+    hud();
+  }
+
+  // Bayroqchalar (nazorat nuqtalari)
+  for (const c of g.checks) if (!c.on && Math.abs(b.x - (c.x + .5)) < .6 && Math.abs(b.y - (c.y + .5)) < .9){
+    g.checks.forEach(o => o.on = false); c.on = true;
+    g.respawn = { x:c.x + .5, y:c.y + 1 - P.R }; sfx.check(); toast('NAZORAT NUQTASI');
+  }
+
+  // Eshik
+  const d = g.door;
+  if (d && Math.abs(b.x - (d.x + .5)) < .6 && b.y > d.y - 1 && b.y < d.y + 1){
+    if (g.doorOpen) return levelClear();
+    if (g.doorMsg <= 0){ g.doorMsg = 2.5; toast('AVVAL BARCHA YULDUZLAR!'); }
+  }
+  g.doorMsg -= dt;
+}
+
+// Qo'riqchilar: chetga yoki devorga yetsa orqaga buriladi
+function enemies(dt){
+  for (const e of g.enemies){
+    const nx = e.x + e.vx * dt, ahead = Math.floor(nx + Math.sign(e.vx) * .45), ty = Math.floor(e.y);
+    if (solid(ahead, ty) || !solid(ahead, ty + 1)) e.vx = -e.vx; else e.x = nx;
+    e.a += dt * 4 * Math.sign(e.vx);
+  }
+}
+
+function burst(x, y, n){
+  for (let i = 0; i < n; i++){
+    const a = Math.PI * 2 * i / n;
+    g.parts.push({ x, y, vx:Math.cos(a) * 4, vy:Math.sin(a) * 4 - 2, t:.6 });
+  }
+}
+
+function die(){
+  if (g.dead > 0) return;
+  g.dead = 1; burst(g.ball.x, g.ball.y, 10);
+  sfx.die(); vib([60, 40, 100]);
+}
+function afterDeath(){
+  g.lives--; hud();
+  if (g.lives <= 0) return gameOver(false);
+  spawnBall(); releaseAll();
+  toast('JON: ' + g.lives);
+}
+
+function levelClear(){
+  g.score += 250;
+  g.lives = Math.min(5, g.lives + 1);       // bonus jon (ko'pi bilan 5)
+  if (g.n >= unlocked){ unlocked = Math.min(LEVELS.length, g.n + 1); store.set(KEY.prog, unlocked); }
+  sfx.clear(); vib([30, 30, 30]);
+  if (g.n === LEVELS.length) return gameOver(true);
+  setScreen('clear');
+}
+
+function gameOver(won){
+  g.alive = false;
+  const isNew = g.score > 0 && g.score > best();
+  lastOver = { score:g.score, level:g.n, isNew, won };
+  if (g.score > 0){
+    const d = new Date(), dd = String(d.getDate()).padStart(2,'0') + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + d.getFullYear();
+    records.push({ s:g.score, l:g.n, d:dd });
+    records.sort((a, b) => b.s - a.s); records = records.slice(0, 5);
+    store.set(KEY.rec, records);
+  }
+  if (!won) sfx.over();
+  setScreen(won ? 'win' : 'over');
+}
+
+function update(dt){
+  // Kichik qadamlar bilan hisoblash - tez harakatda devordan o'tib ketmaslik uchun
+  let t = dt;
+  while (t > 0 && screen === 'play'){
+    const s = Math.min(t, 1 / 120); t -= s;
+    enemies(s);
+    g.parts.forEach(p => { p.x += p.vx * s; p.y += p.vy * s; p.vy += 20 * s; p.t -= s; });
+    if (g.dead > 0){ g.dead -= s * 1.4; if (g.dead <= 0){ g.dead = 0; afterDeath(); } continue; }
+    physics(s);
+  }
+  g.parts = g.parts.filter(p => p.t > 0);
+  // Kamera koptok ortidan yumshoq suriladi
+  const target = Math.max(0, Math.min(g.w - viewW, g.ball.x - viewW * .42));
+  g.camX = g.w <= viewW ? (g.w - viewW) / 2 : g.camX + (target - g.camX) * Math.min(1, dt * 8);
+}
+
+function pause(){ if (screen === 'play'){ sfx.pause(); releaseAll(); setScreen('pause'); } }
+function resume(){ if (g && g.alive){ sfx.ok(); releaseAll(); setScreen('play'); } }
+function toMenu(){ releaseAll(); setScreen('menu'); }
+function exitToPhone(){ sfx.nav(); setTimeout(() => { location.href = '../'; }, 120); }
+function toggleSound(){ settings.sound = !settings.sound; saveSettings(); if (settings.sound) sfx.ok(); hud(); if (screen === 'settings') render(); }
+
+/* =========================================================
+   7. Sahifalar
+   ========================================================= */
+const ART = ['....xxxx....', '..xxxxxxxx..', '.xxxxx..xxx.', '.xxxxxx.xxx.', '.xxxxxxxxxx.', '..xxxxxxxx..', '....xxxx....'];
+const SCREENS = {
+  menu: () => ({
+    head:`<h1>KOPTOK</h1><div class="art" aria-hidden="true">${ART.join('').split('').map(c => `<i class="${c==='x'?'':'o'}"></i>`).join('')}</div><p>Sakra, yulduz yig', eshikka yet</p>`,
+    items:[
+      { t:"Yangi o'yin", f:() => startLevel(1) },
+      g && g.alive
+        ? { t:'Davom etish', f:resume }
+        : { t:'Davom etish' + (unlocked > 1 ? ` (${unlocked}-daraja)` : ''), f:() => startLevel(unlocked), dis:unlocked <= 1 },
+      { t:'Rekordlar', f:() => setScreen('records') },
+      { t:'Sozlamalar', f:() => setScreen('settings') },
+      { t:'Chiqish', f:exitToPhone }
+    ]
+  }),
+  pause: () => ({
+    head:`<h2>PAUZA</h2><p>${g.n}-daraja · Ochko: ${pad5(g.score)} · Jon: ${g.lives}</p>`,
+    items:[ { t:'Davom etish', f:resume }, { t:'Darajani qaytadan', f:restartLevel }, { t:'Menyu', f:toMenu } ]
+  }),
+  clear: () => ({
+    head:`<h2>${g.n}-DARAJA O'TILDI!</h2><p class="big">${pad5(g.score)}</p><p>Yulduzlar: ${g.stars.length}/${g.stars.length} · +250 ochko · +1 jon</p>`,
+    items:[ { t:'Keyingi daraja', f:() => startLevel(g.n + 1, true) }, { t:'Menyu', f:() => { g.alive = false; setScreen('menu'); } } ]
+  }),
+  win: () => ({
+    head:`<h2>TABRIKLAYMIZ!</h2><p>Barcha ${LEVELS.length} daraja o'tildi</p><p class="big">${pad5(lastOver.score)}</p>
+      ${lastOver.isNew ? '<p><span class="tag">YANGI REKORD!</span></p>' : `<p>Rekord: ${pad5(best())}</p>`}`,
+    items:[ { t:"Qayta o'ynash", f:() => startLevel(1) }, { t:'Menyu', f:() => setScreen('menu') } ]
+  }),
+  over: () => ({
+    head:`<h2>JONLAR TUGADI</h2><p class="big">${pad5(lastOver.score)}</p>
+      ${lastOver.isNew ? '<p><span class="tag">YANGI REKORD!</span></p>' : `<p>Rekord: ${pad5(best())}</p>`}
+      <p>${lastOver.level}-darajagacha yetdingiz</p>`,
+    items:[ { t:`Shu darajadan (${lastOver.level})`, f:() => startLevel(lastOver.level) }, { t:'Menyu', f:() => setScreen('menu') } ]
+  }),
+  records: () => ({
+    head:`<h2>REKORDLAR</h2>${records.length
+      ? `<ol class="recs">${records.map((r, i) => `<li><span>${i+1}.</span><span>${pad5(r.s)} · ${r.l}-dar.</span><span>${r.d}</span></li>`).join('')}</ol>`
+      : `<p>Hali rekord yo'q.<br>Birinchi yulduzni yig'ing!</p>`}`,
+    items:[ { t:'Orqaga', f:() => setScreen('menu') } ]
+  }),
+  settings: () => ({
+    head:`<h2>SOZLAMALAR</h2>`,
+    items:[
+      { t:'Ovoz: ' + (settings.sound ? 'yoqiq' : "o'chiq"), f:toggleSound },
+      { t:'Vibratsiya: ' + (settings.vibro ? 'yoqiq' : "o'chiq"), f:() => { settings.vibro = !settings.vibro; saveSettings(); vib(30); sfx.nav(); render(); } },
+      { t: confirmClear ? 'Ishonchingiz komilmi?' : 'Natijalarni tozalash', dis:!records.length && unlocked <= 1 && !confirmClear,
+        f:() => { if (!confirmClear){ confirmClear = true; sfx.nav(); return render(); }
+                  records = []; unlocked = 1; store.set(KEY.rec, records); store.set(KEY.prog, 1); confirmClear = false; sfx.die(); hud(); render(); } },
+      { t:'Orqaga', f:() => setScreen('menu') }
+    ]
+  })
+};
+function restartLevel(){ const n = g.n, s = g.levelScore, l = g.lives; startLevel(n, true); g.score = g.levelScore = s; g.lives = l; hud(); }
+
+let curItems = [];
+function setScreen(s){ if (s !== screen){ screen = s; confirmClear = false; sel = -1; } if (s !== 'play') toastEl.classList.remove('show'); render(); hud(); }
+function render(){
+  if (!SCREENS[screen]){ ov.hidden = true; return; }
+  const { head, items } = SCREENS[screen]();
+  curItems = items;
+  if (sel < 0 || !items[sel] || items[sel].dis) sel = items.findIndex(i => !i.dis);
+  ov.hidden = false;
+  ov.innerHTML = head + `<ul class="menu">${items.map((it, i) =>
+      `<li><button class="it${i===sel?' sel':''}" data-i="${i}" ${it.dis?'disabled':''}>${it.t}</button></li>`).join('')}</ul>
+    <p class="hint"><span class="d">↑↓ tanlash · Enter tasdiqlash · Esc orqaga</span><span class="m">2/8 tanlash · 5 OK · # orqaga</span></p>`;
+}
+function move(d){
+  const n = curItems.length; if (!n) return;
+  let i = sel;
+  for (let k = 0; k < n; k++){ i = (i + d + n) % n; if (!curItems[i].dis) break; }
+  if (i !== sel){ sel = i; sfx.nav(); render(); }
+}
+function choose(){ const it = curItems[sel]; if (it && !it.dis) it.f(); }
+ov.addEventListener('click', e => { const b = e.target.closest('.it'); if (!b || b.disabled) return; sel = +b.dataset.i; choose(); });
+ov.addEventListener('pointermove', e => {
+  const b = e.target.closest('.it');
+  if (b && !b.disabled && +b.dataset.i !== sel && e.pointerType === 'mouse'){ sel = +b.dataset.i; render(); }
+});
+
+/* =========================================================
+   8. Boshqaruv
+   ========================================================= */
+// Menyu va umumiy amallar
+function act(a){
+  audio();
+  if (a === 'sound') return toggleSound();
+  if (screen === 'play'){
+    if (a === 'pause' || a === 'ok') pause();
+    else if (a === 'back') { pause(); toMenu(); }
+    else if (a === 'restart') restartLevel();
+    return;
+  }
+  if (a === 'up') move(-1);
+  else if (a === 'down') move(1);
+  else if (a === 'ok') choose();
+  else if (a === 'pause') screen === 'pause' ? resume() : choose();
+  else if (a === 'restart' && screen === 'pause') restartLevel();
+  else if (a === 'back'){
+    if (screen === 'pause') toMenu();
+    else if (screen === 'menu') exitToPhone();
+    else if (screen === 'records' || screen === 'settings'){ sfx.nav(); setScreen('menu'); }
+  }
+}
+
+// Klaviatura: o'yinda - bosib turish, menyuda - bir martalik amal
+const HOLDKEYS = { ArrowLeft:['left'], KeyA:['left'], Digit4:['left'], ArrowRight:['right'], KeyD:['right'], Digit6:['right'],
+  ArrowUp:['jump'], KeyW:['jump'], Space:['jump'], Digit2:['jump'], Digit5:['jump'], Digit1:['left','jump'], Digit3:['right','jump'] };
+const MENUKEYS = { ArrowUp:'up', KeyW:'up', Digit2:'up', ArrowDown:'down', KeyS:'down', Digit8:'down',
+  Enter:'ok', NumpadEnter:'ok', Space:'ok', Digit5:'ok' };
+const ANYKEYS = { KeyP:'pause', Escape:'back', KeyR:'restart', KeyM:'sound', Enter:'ok', NumpadEnter:'ok' };
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const c = e.code;
+  if (screen === 'play' && HOLDKEYS[c]){ e.preventDefault(); if (!e.repeat) HOLDKEYS[c].forEach(b => press(b, 'k' + c, true)); return; }
+  const a = screen === 'play' ? ANYKEYS[c] : (MENUKEYS[c] || ANYKEYS[c]);
+  if (!a) return;
+  e.preventDefault();
+  if (!e.repeat) act(a);
+});
+addEventListener('keyup', e => { if (HOLDKEYS[e.code]) HOLDKEYS[e.code].forEach(b => press(b, 'k' + e.code, false)); });
+
+// Telefon klaviaturasi: o'yinda bosib turish ishlaydi (bir nechta barmoq bilan ham)
+const PADHOLD = { '1':['left','jump'], '2':['jump'], '3':['right','jump'], '4':['left'], '5':['jump'], '6':['right'] };
+const PADACT  = { '2':'up', '8':'down', '5':'ok', '0':'pause', '#':'back', '*':'sound' };
+const pad = $('#pad'), padPtr = new Map();
+pad.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.key'); if (!b) return;
+  e.preventDefault(); audio();
+  try { b.setPointerCapture(e.pointerId); } catch {}
+  b.classList.add('down'); vib(10);
+  const k = b.dataset.k;
+  if (screen === 'play' && PADHOLD[k]){ PADHOLD[k].forEach(btn => press(btn, 'p' + e.pointerId, true)); padPtr.set(e.pointerId, { b, k }); return; }
+  padPtr.set(e.pointerId, { b, k:null });
+  if (screen === 'play' ? ['0', '#', '*'].includes(k) : PADACT[k]) act(PADACT[k]);
+  else if (!PADHOLD[k]) sfx.key();
+});
+function padUp(e){
+  const p = padPtr.get(e.pointerId); if (!p) return;
+  p.b.classList.remove('down');
+  if (p.k) PADHOLD[p.k].forEach(btn => press(btn, 'p' + e.pointerId, false));
+  padPtr.delete(e.pointerId);
+}
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => pad.addEventListener(t, padUp));
+pad.addEventListener('contextmenu', e => e.preventDefault());
+
+// Ekranga tegish: chap yarmi - chapga, o'ng yarmi - o'ngga, yuqoriga surish - sakrash
+const touchPtr = new Map();
+stage.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' || screen !== 'play') return;
+  const r = stage.getBoundingClientRect(), side = e.clientX < r.left + r.width / 2 ? 'left' : 'right';
+  press(side, 't' + e.pointerId, true);
+  touchPtr.set(e.pointerId, { side, y:e.clientY, jumped:false });
+});
+stage.addEventListener('pointermove', e => {
+  const t = touchPtr.get(e.pointerId); if (!t || t.jumped) return;
+  if (t.y - e.clientY > 28){ t.jumped = true; press('jump', 'tj' + e.pointerId, true); }
+});
+function touchUp(e){
+  const t = touchPtr.get(e.pointerId); if (!t) return;
+  press(t.side, 't' + e.pointerId, false); press('jump', 'tj' + e.pointerId, false);
+  touchPtr.delete(e.pointerId);
+}
+['pointerup', 'pointercancel', 'pointerleave'].forEach(t => stage.addEventListener(t, touchUp));
+
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('dblclick', e => e.preventDefault());
+document.addEventListener('touchmove', e => { if (e.touches.length > 1 || !e.target.closest('.panel')) e.preventDefault(); }, { passive:false });
+
+$('#bPause').onclick = () => screen === 'play' ? pause() : screen === 'pause' ? resume() : (g && g.alive) ? resume() : startLevel(1);
+$('#bSnd').onclick = () => act('sound');
+$('#bMenu').onclick = () => act('back');
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+addEventListener('blur', () => { releaseAll(); pause(); });
+
+/* =========================================================
+   9. HUD va xabarlar
+   ========================================================= */
+function hud(){
+  $('#sc').textContent = pad5(g ? g.score : 0);
+  $('#hi').textContent = pad5(Math.max(best(), g && g.alive ? g.score : 0));
+  $('#lv').textContent = (g ? g.n : unlocked) + '/' + LEVELS.length;
+  $('#lf').textContent = g ? Math.max(0, g.lives) : 3;
+  const names = { menu:'menyu', records:'rekordlar', settings:'sozlamalar', play:"o'yin", pause:'pauza', clear:"daraja o'tildi", win:"g'alaba", over:"o'yin tugadi" };
+  $('#st').textContent = 'Holat: ' + names[screen] + ' · Ovoz: ' + (settings.sound ? 'yoqiq' : "o'chiq");
+  $('#bPause').textContent = screen === 'play' ? 'Pauza' : (g && g.alive ? 'Davom' : 'Start');
+  $('#bSnd').textContent = settings.sound ? 'Ovoz ✓' : 'Ovoz ✕';
+  $('#led').classList.toggle('off', !settings.sound);
+}
+function toast(t){ toastEl.textContent = t; toastEl.classList.remove('show'); void toastEl.offsetWidth; toastEl.classList.add('show'); }
+
+/* =========================================================
+   10. Chizish
+   ========================================================= */
+const ROWS = LH + 1;                      // +1 qator - yuqoridagi hisob paneli
+function fit(){
+  const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+  cell = Math.max(10, Math.floor(Math.min(h / ROWS, w / 9)));
+  viewW = Math.min(w / cell, 40);
+  dpr = Math.min(3, window.devicePixelRatio || 1);
+  const cw = Math.floor(viewW * cell), ch = ROWS * cell;
+  cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
+  cv.width = cw * dpr; cv.height = ch * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (g) g.camX = Math.max(0, Math.min(g.w - viewW, g.ball.x - viewW * .42));
+}
+new ResizeObserver(fit).observe(stage);
+
+// Piksel naqsh chizish
+function sprite(rows, x, y, w, h, color = COL.px){
+  const pw = w / rows[0].length, ph = h / rows.length;
+  ctx.fillStyle = color;
+  rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] === 'x') ctx.fillRect(x + i * pw, y + j * ph, Math.ceil(pw), Math.ceil(ph)); });
+}
+const STAR = ['..x..', '.xxx.', 'xxxxx', '.xxx.', 'x...x'];
+const HEART = ['.xx.xx.', 'xxxxxxx', 'xxxxxxx', '.xxxxx.', '..xxx..', '...x...'];
+const BALL = ['..xxxx..', '.xxxxxx.', 'xxxxxxxx', 'xxxxxxxx', 'xxxxxxxx', 'xxxxxxxx', '.xxxxxx.', '..xxxx..'];
+
+function brick(px, py, s){
+  ctx.fillStyle = COL.px; ctx.fillRect(px, py, s, s);
+  ctx.fillStyle = COL.bg;
+  const l = Math.max(1, Math.round(s * .07));
+  ctx.fillRect(px, py + s / 2 - l / 2, s, l);                   // gorizontal "qorishma"
+  ctx.fillRect(px + s * .3, py, l, s / 2 - l / 2);              // vertikal choklar
+  ctx.fillRect(px + s * .75, py + s / 2, l, s / 2);
+  ctx.fillRect(px, py + s - l, s, l);
+}
+function spikes(px, py, s, up){
+  ctx.fillStyle = COL.px; ctx.beginPath();
+  for (let i = 0; i < 3; i++){
+    const x0 = px + s * (.04 + i * .31), x1 = x0 + s * .3;
+    if (up){ ctx.moveTo(x0, py + s); ctx.lineTo((x0 + x1) / 2, py + s * .42); ctx.lineTo(x1, py + s); }
+    else { ctx.moveTo(x0, py); ctx.lineTo((x0 + x1) / 2, py + s * .58); ctx.lineTo(x1, py); }
+  }
+  ctx.fill();
+}
+function spring(px, py, s, t){
+  const c = Math.sin(t / 120) * .03;
+  ctx.fillStyle = COL.px;
+  ctx.fillRect(px + s * .05, py + s * .82, s * .9, s * .18);       // asos
+  ctx.fillRect(px, py + s * (.12 + c), s, s * .16);                // tepadagi taxta
+  ctx.strokeStyle = COL.px; ctx.lineWidth = Math.max(2, s * .09); ctx.beginPath();
+  const y0 = py + s * .28, y1 = py + s * .82;
+  for (let i = 0; i <= 4; i++) ctx.lineTo(px + s * (i % 2 ? .75 : .25), y0 + (y1 - y0) * i / 4);
+  ctx.stroke();
+}
+function flag(px, py, s, on){
+  ctx.fillStyle = COL.px; ctx.fillRect(px + s * .2, py - s * .4, s * .1, s * 1.4);
+  ctx.beginPath(); ctx.moveTo(px + s * .3, py - s * .4); ctx.lineTo(px + s * .9, py - s * .15); ctx.lineTo(px + s * .3, py + s * .1); ctx.closePath();
+  if (on) ctx.fill(); else { ctx.lineWidth = Math.max(1, s * .07); ctx.strokeStyle = COL.px; ctx.stroke(); }
+}
+function door(px, py, s, open){
+  const x = px + s * .1, y = py - s, w = s * .8, h = s * 2;
+  ctx.fillStyle = COL.px; ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = COL.bg;
+  if (open){                                    // ochiq: ichi yorug', o'q belgisi
+    ctx.fillRect(x + w * .18, y + h * .1, w * .64, h * .9);
+    ctx.fillStyle = COL.px; ctx.beginPath();
+    ctx.moveTo(x + w * .35, y + h * .4); ctx.lineTo(x + w * .7, y + h * .55); ctx.lineTo(x + w * .35, y + h * .7); ctx.fill();
+  } else {                                      // yopiq: panjarali
+    ctx.fillRect(x + w * .15, y + h * .1, w * .7, h * .85);
+    ctx.fillStyle = COL.px;
+    for (let i = 1; i < 4; i++) ctx.fillRect(x + w * (.15 + i * .175) - 1, y + h * .1, Math.max(2, s * .06), h * .85);
+    ctx.fillRect(x + w * .15, y + h * .45, w * .7, Math.max(2, s * .06));
+  }
+}
+function guard(px, py, s, a){
+  const cx = px, cy = py, r = s * .3;
+  ctx.fillStyle = COL.px; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+  for (let i = 0; i < 8; i++){
+    const t = a + i * Math.PI / 4;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(t - .25) * r, cy + Math.sin(t - .25) * r);
+    ctx.lineTo(cx + Math.cos(t) * s * .48, cy + Math.sin(t) * s * .48);
+    ctx.lineTo(cx + Math.cos(t + .25) * r, cy + Math.sin(t + .25) * r); ctx.fill();
+  }
+  ctx.fillStyle = COL.bg; ctx.fillRect(cx - r * .55, cy - r * .3, r * .35, r * .35); ctx.fillRect(cx + r * .2, cy - r * .3, r * .35, r * .35);
+}
+function text(t, x, y, size, align = 'left', color = COL.px){
+  ctx.fillStyle = color; ctx.font = `${size}px VT323, 'Courier New', monospace`;
+  ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y);
+}
+
+function draw(now){
+  const W = cv.width / dpr, H = cv.height / dpr;
+  ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, W, H);
+  if (!g){                                     // menyu orqasida bezak: oddiy yer
+    for (let x = 0; x < viewW + 1; x++){ brick(x * cell, 11 * cell, cell); brick(x * cell, 12 * cell, cell); }
+    return;
+  }
+  const ox = -g.camX * cell, oy = cell;        // dunyo -> ekran siljishi (1 qator HUD uchun)
+  const X = x => ox + x * cell, Y = y => oy + y * cell;
+  const x0 = Math.max(0, Math.floor(g.camX) - 1), x1 = Math.min(g.w - 1, Math.ceil(g.camX + viewW) + 1);
+
+  // Kataklar
+  for (let y = 0; y < LH; y++) for (let x = x0; x <= x1; x++){
+    const t = g.grid[y][x];
+    if (t === '#') brick(X(x), Y(y), cell);
+    else if (t === '^') spikes(X(x), Y(y), cell, true);
+    else if (t === 'v') spikes(X(x), Y(y), cell, false);
+    else if (t === 'T') spring(X(x), Y(y), cell, now);
+  }
+  // Obyektlar
+  g.checks.forEach(c => flag(X(c.x), Y(c.y), cell, c.on));
+  if (g.door) door(X(g.door.x), Y(g.door.y), cell, g.doorOpen);
+  const bob = Math.sin(now / 250) * cell * .08;
+  g.stars.forEach(s => { if (!s.got) sprite(STAR, X(s.x) - cell * .32, Y(s.y) - cell * .32 + bob, cell * .64, cell * .64); });
+  g.enemies.forEach(e => guard(X(e.x), Y(e.y), cell, e.a));
+  // Koptok (qisqarish effekti bilan)
+  const b = g.ball;
+  if (!g.dead){
+    const sq = b.squash * .3, w = cell * .8 * (1 + sq), h = cell * .8 * (1 - sq);
+    const bx = X(b.x) - w / 2, by = Y(b.y) + cell * .4 - h;
+    sprite(BALL, bx, by, w, h);
+    // Aylanayotgan yaltiroq nuqta
+    ctx.fillStyle = COL.bg;
+    const hx = X(b.x) + Math.cos(b.ang) * w * .22 - cell * .07, hy = Y(b.y) + cell * .4 - h / 2 + Math.sin(b.ang) * h * .22 - cell * .07;
+    ctx.fillRect(hx, hy, cell * .14, cell * .14);
+  }
+  g.parts.forEach(p => { ctx.fillStyle = COL.px; ctx.fillRect(X(p.x) - cell * .08, Y(p.y) - cell * .08, cell * .16, cell * .16); });
+
+  // Yuqori panel: jonlar, yulduzlar, daraja, ochko
+  ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, W, cell);
+  ctx.fillStyle = COL.px; ctx.fillRect(0, cell - Math.max(2, cell * .08), W, Math.max(2, cell * .08));
+  const fs = Math.round(cell * .95), hs = cell * .6;
+  for (let i = 0; i < Math.max(0, g.lives); i++) sprite(HEART, cell * .2 + i * hs * 1.25, cell * .18, hs, hs * .86);
+  const got = g.stars.filter(s => s.got).length;
+  const mid = W / 2;
+  sprite(STAR, mid - cell * 1.6, cell * .16, hs, hs);
+  text(got + '/' + g.stars.length, mid - cell * .85, cell * .48, fs);
+  text(pad5(g.score), W - cell * .2, cell * .48, fs, 'right');
+  if (W > cell * 13) text(g.n + '-DAR', mid + cell * 2.3, cell * .48, fs);
+}
+
+/* =========================================================
+   11. Asosiy sikl
+   ========================================================= */
+let last = performance.now();
+function loop(now){
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (screen === 'play') update(dt);
+  draw(now);
+  requestAnimationFrame(loop);
+}
+
+fit(); hud(); render();
+requestAnimationFrame(loop);
+
+/* PWA: to'plamning umumiy service worker'i */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  addEventListener('load', () => navigator.serviceWorker.register('../sw.js').catch(() => {}));
+}
+}
+</script>
+</body>
+</html>
