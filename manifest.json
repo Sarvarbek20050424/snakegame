@@ -1,7 +1,7 @@
 {
-  "name": "Iloncha",
-  "short_name": "Iloncha",
-  "description": "Eski knopkali telefonlardagi Iloncha o'yini - retro LCD uslubida.",
+  "name": "Retro o'yinlar",
+  "short_name": "O'yinlar",
+  "description": "Knopkali telefon uslubidagi retro o'yinlar to'plami: Iloncha va Devor.",
   "lang": "uz",
   "start_url": "./",
   "scope": "./",
@@ -14,5 +14,9 @@
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Iloncha", "url": "./iloncha/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Devor", "url": "./devor/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

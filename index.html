@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1d201b">
-<title>Iloncha</title>
-<meta name="description" content="Eski knopkali telefonlardagi Iloncha o'yini - retro LCD uslubida.">
+<title>Retro o'yinlar</title>
+<meta name="description" content="Knopkali telefon uslubidagi retro o'yinlar to'plami: Iloncha va Devor.">
 <!-- PWA: ilova sifatida o'rnatish -->
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -13,24 +13,23 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Iloncha">
+<meta name="apple-mobile-web-app-title" content="Retro o'yinlar">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 <style>
 /*
-  VOICE:  nostalgik, o'yinchoq, lekin toza va zamonaviy.
-  IDEA:   eski knopkali telefonning monoxrom LCD ekrani, katta monitor qobig'ida.
-  PICTURE: o'yin maydonining o'zi - yashil-zaytun LCD, to'q piksellar, yengil to'r.
-  COLOUR/TYPE: LCD #a9bf6b + piksel #1f2b12, grafit korpus; VT323 piksel shrift.
-  LAYOUT: >900px - monitor + yon panel; <=900px - ekran tepada, telefon klaviaturasi pastda.
+  VOICE:  nostalgik: eski telefonni yoqib, "O'yinlar" bo'limiga kirgandek.
+  IDEA:   knopkali telefonning bosh menyusi - holat qatori, ro'yxat, pastki tugma yozuvlari.
+  PICTURE: LCD ekranda o'yinlar ro'yxati, har birining piksel belgisi bilan.
+  COLOUR/TYPE: LCD #a9bf6b + piksel #1f2b12, grafit korpus; VT323.
+  LAYOUT: >900px - monitor + yon panel; <=900px - ekran tepada, klaviatura pastda.
 */
 :root{
   color-scheme:light dark;
   --lcd:#a9bf6b; --lcd-hi:#b8cc7c; --lcd-lo:#8fa457; --px:#1f2b12;
   --case:#262a24; --case-hi:#3a4036; --case-lo:#141712;
-  --page:light-dark(#c8ccbd,#0e110d);
-  --page2:light-dark(#b4b9a6,#181c16);
+  --page:light-dark(#c8ccbd,#0e110d); --page2:light-dark(#b4b9a6,#181c16);
   --font:'VT323','Courier New',monospace;
 }
 :root[data-theme=light]{color-scheme:light}
@@ -45,16 +44,15 @@ body{
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid #e9f5b8;outline-offset:2px}
 
-/* ---------- Umumiy qurilma ---------- */
+/* ---------- Qurilma ---------- */
 .device{
-  height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,23vw,330px);
-  gap:28px;padding:max(24px,env(safe-area-inset-top)) max(28px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(28px,env(safe-area-inset-left));
+  height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,23vw,330px);gap:28px;
+  padding:max(24px,env(safe-area-inset-top)) max(28px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(28px,env(safe-area-inset-left));
 }
 .monitor{display:flex;flex-direction:column;align-items:center;min-height:0}
 .bezel{
-  flex:1;width:100%;min-height:0;display:flex;flex-direction:column;
+  flex:1;width:100%;min-height:0;display:flex;flex-direction:column;border-radius:22px;padding:24px 24px 10px;
   background:linear-gradient(160deg,var(--case-hi),var(--case) 40%,var(--case-lo));
-  border-radius:22px;padding:24px 24px 10px;
   box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 -2px 0 rgba(0,0,0,.4) inset,0 24px 50px -18px rgba(0,0,0,.55);
 }
 .chin{display:flex;align-items:center;justify-content:space-between;padding:10px 6px 2px;color:#8b9480;font-size:18px;letter-spacing:.06em}
@@ -63,14 +61,12 @@ button:focus-visible{outline:3px solid #e9f5b8;outline-offset:2px}
 .stand{width:120px;height:26px;background:linear-gradient(90deg,var(--case-lo),var(--case-hi),var(--case-lo));clip-path:polygon(22% 0,78% 0,92% 100%,8% 100%)}
 .base{width:260px;height:10px;border-radius:6px 6px 3px 3px;background:linear-gradient(var(--case-hi),var(--case-lo));box-shadow:0 10px 22px -8px rgba(0,0,0,.6)}
 
-/* ---------- LCD ekran ---------- */
+/* ---------- LCD ---------- */
 .lcd{
-  position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;
+  position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;border-radius:10px;padding:10px 14px;color:var(--px);
   background:radial-gradient(130% 110% at 30% 20%,var(--lcd-hi),var(--lcd) 55%,var(--lcd-lo));
-  border-radius:10px;padding:12px;color:var(--px);
   box-shadow:inset 0 0 0 3px #7d9149,inset 0 8px 28px rgba(31,43,18,.45),inset 0 -4px 14px rgba(31,43,18,.2);
 }
-/* piksel to'ri va shisha yaltirashi */
 .lcd::after{
   content:"";position:absolute;inset:0;pointer-events:none;z-index:5;border-radius:inherit;
   background:
@@ -78,63 +74,46 @@ button:focus-visible{outline:3px solid #e9f5b8;outline-offset:2px}
     repeating-linear-gradient(0deg,rgba(31,43,18,.05) 0 1px,transparent 1px 3px),
     repeating-linear-gradient(90deg,rgba(31,43,18,.05) 0 1px,transparent 1px 3px);
 }
-.hud{display:none;justify-content:space-between;align-items:center;gap:8px;font-size:22px;padding:0 2px 6px;border-bottom:2px solid var(--px);margin-bottom:8px;white-space:nowrap}
-.hud b{font-weight:400;font-size:26px}
-.stage{position:relative;flex:1;min-height:0;display:grid;place-items:center;touch-action:none}
-#cv{display:block;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 rgba(31,43,18,.18))}
 
-/* Ekran ustidagi menyu qatlamlari */
-.ov{
-  position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:6px;padding:16px;text-align:center;background:rgba(169,191,107,.93);
-}
-.ov[hidden]{display:none}
-.ov h1{margin:0;font-weight:400;font-size:clamp(48px,8vw,104px);line-height:.9;letter-spacing:.04em}
-.ov h2{margin:0 0 4px;font-weight:400;font-size:clamp(38px,5vw,64px);line-height:1}
-.ov p{margin:0;font-size:clamp(20px,2vw,26px)}
-.ov .big{font-size:clamp(40px,6vw,72px);line-height:1}
-.ov .tag{display:inline-block;background:var(--px);color:var(--lcd);padding:0 10px;margin:4px 0;animation:blink 1s steps(2) infinite}
-.menu{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;min-width:min(340px,90%)}
-.it{
-  width:100%;min-height:44px;border:0;background:transparent;font-size:clamp(26px,2.6vw,34px);
-  display:flex;align-items:center;justify-content:center;gap:12px;padding:2px 16px;border-radius:2px;
-}
-.it::before{content:"\25B6";visibility:hidden;font-size:.7em}
-.it.sel{background:var(--px);color:var(--lcd)}
-.it.sel::before{visibility:visible}
-.it:disabled{opacity:.38;cursor:default}
-.it:focus-visible{outline:3px dashed var(--px);outline-offset:2px}
-.recs{list-style:none;margin:6px 0;padding:0;font-size:clamp(22px,2.2vw,30px);min-width:min(360px,92%)}
-.recs li{display:grid;grid-template-columns:2ch 1fr auto;gap:12px;padding:2px 6px;border-bottom:1px dashed rgba(31,43,18,.4);text-align:left}
-.recs li span:last-child{opacity:.7}
-.hint{opacity:.7;font-size:20px!important;margin-top:10px!important}
-.hint .m{display:none}
-.snakeart{display:grid;grid-template-columns:repeat(12,10px);gap:2px;margin:6px 0 12px}
-.snakeart i{width:10px;height:10px;background:var(--px)}
-.snakeart i.o{background:transparent}
-.toast{
-  position:absolute;left:50%;top:18%;transform:translateX(-50%);z-index:4;pointer-events:none;
-  background:var(--px);color:var(--lcd);font-size:clamp(28px,3.4vw,44px);padding:2px 16px;opacity:0;
-}
-.toast.show{animation:pop 1.3s steps(6) forwards}
-@keyframes pop{0%{opacity:0}10%,80%{opacity:1}100%{opacity:0}}
-@keyframes blink{50%{opacity:.25}}
+/* Holat qatori: signal, soat, batareya */
+.bar{display:flex;align-items:center;justify-content:space-between;font-size:24px;padding-bottom:4px}
+.sig{display:flex;align-items:flex-end;gap:3px;height:20px}
+.sig i{width:5px;background:var(--px)}
+.bat{width:34px;height:16px;border:2px solid var(--px);position:relative;padding:2px;display:flex;gap:2px}
+.bat::after{content:"";position:absolute;right:-6px;top:3px;width:4px;height:6px;background:var(--px)}
+.bat i{flex:1;background:var(--px)}
 
-/* ---------- Yon panel (kompyuter) ---------- */
-.panel{
-  display:flex;flex-direction:column;gap:18px;overflow:auto;padding:22px;border-radius:22px;color:#cfd8bd;
-  background:linear-gradient(160deg,var(--case-hi),var(--case) 50%,var(--case-lo));
-  box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 24px 50px -18px rgba(0,0,0,.55);
+.title{margin:2px 0 8px;font-weight:400;font-size:clamp(34px,4.2vw,56px);line-height:1;text-align:center;border-bottom:3px solid var(--px);padding-bottom:6px;letter-spacing:.06em}
+
+/* O'yinlar ro'yxati */
+.list{list-style:none;margin:0 auto;padding:0;width:min(640px,100%);display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:auto;justify-content:center}
+.game{
+  width:100%;border:0;background:transparent;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;
+  padding:10px 14px;border-radius:3px;text-align:left;min-height:64px;
 }
-.mini{background:var(--lcd);color:var(--px);border-radius:8px;padding:12px 14px;box-shadow:inset 0 0 0 2px #7d9149,inset 0 4px 14px rgba(31,43,18,.4);position:relative}
-.mini .row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed rgba(31,43,18,.35);padding:2px 0}
-.mini .row:last-of-type{border:0}
-.mini .v{font-size:40px;line-height:1}
-.meter{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:8px}
-.meter i{height:10px;background:rgba(31,43,18,.15)}
-.meter i.on{background:var(--px)}
-.state{margin-top:6px;font-size:18px;opacity:.8}
-.pbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.game .nm{font-size:clamp(30px,3.4vw,44px);line-height:1}
+.game .ds{display:block;font-size:clamp(18px,1.7vw,22px);opacity:.75;line-height:1.1}
+.game .no{font-size:clamp(24px,2.4vw,30px);opacity:.6}
+.game.sel{background:var(--px);color:var(--lcd)}
+.game.sel .ds,.game.sel .no{opacity:.85}
+.game:focus-visible{outline:3px dashed var(--px);outline-offset:2px}
+.ico{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;width:clamp(40px,4.6vw,58px);aspect-ratio:1}
+.ico i{background:currentColor}
+.ico i.o{background:transparent}
+
+/* Pastki "soft" tugma yozuvlari */
+.soft{display:flex;justify-content:space-between;font-size:22px;border-top:2px solid var(--px);padding-top:6px;margin-top:8px}
+.soft .m{display:none}
+.boot{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:var(--lcd);font-size:clamp(34px,4vw,52px);opacity:0;pointer-events:none;transition:opacity .15s}
+.boot.on{opacity:1}
+
+/* ---------- Yon panel ---------- */
+.panel{display:flex;flex-direction:column;gap:16px;overflow:auto;padding:22px;border-radius:22px;color:#cfd8bd;background:linear-gradient(160deg,var(--case-hi),var(--case) 50%,var(--case-lo));box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 24px 50px -18px rgba(0,0,0,.55)}
+.mini{background:var(--lcd);color:var(--px);border-radius:8px;padding:12px 14px;box-shadow:inset 0 0 0 2px #7d9149,inset 0 4px 14px rgba(31,43,18,.4)}
+.mini .row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed rgba(31,43,18,.35);padding:3px 0}
+.mini .row:last-child{border:0}
+.mini .v{font-size:30px;line-height:1}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pb{min-height:46px;border-radius:10px;border:0;background:linear-gradient(#4a5146,#2f342c);color:#e5edd3;font-size:20px;box-shadow:0 3px 0 #11130f,inset 0 1px 0 rgba(255,255,255,.15)}
 .pb:active{transform:translateY(2px);box-shadow:0 1px 0 #11130f}
 .panel h3{margin:0;font-weight:400;font-size:24px;color:#a9bf6b}
@@ -161,541 +140,215 @@ kbd{display:inline-block;min-width:28px;padding:1px 7px;margin-left:3px;text-ali
 .key.down{transform:translateY(3px);box-shadow:0 1px 0 #121410,inset 0 2px 6px rgba(0,0,0,.45);background:linear-gradient(#2f342c,#454c40)}
 .key.ok.down{background:linear-gradient(#7f9548,#a9bf6b);box-shadow:0 1px 0 #121410,0 0 18px rgba(169,191,107,.7)}
 
-/* ---------- TELEFON REJIMI ---------- */
 @media (max-width:900px){
-  .device{
-    display:flex;flex-direction:column;gap:12px;
-    padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
-    background:linear-gradient(170deg,#2e332b,#1b1e19);
-  }
+  .device{display:flex;flex-direction:column;gap:12px;background:linear-gradient(170deg,#2e332b,#1b1e19);
+    padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
   .panel,.stand,.base{display:none}
   .monitor{flex:1}
   .bezel{padding:10px 10px 4px;border-radius:18px}
   .chin{padding:6px 4px 0;font-size:16px}
-  .lcd{padding:8px}
-  .hud{display:flex}
-  .hint .d{display:none}.hint .m{display:inline}
+  .lcd{padding:8px 10px}
+  .soft .d{display:none}.soft .m{display:inline}
   .pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;width:100%;max-width:440px;margin:0 auto;padding:4px 6px 0}
-  .ov h1{font-size:clamp(46px,14vw,76px)}
 }
-/* Yotiq telefon: ekran chapda, klaviatura o'ngda */
 @media (max-width:900px) and (orientation:landscape) and (max-height:520px){
   .device{flex-direction:row}
   .pad{width:min(300px,40vw);align-content:center;gap:6px 10px}
   .key{height:clamp(44px,18dvh,56px);min-height:44px}
   .key .n{font-size:26px}
+  .title{font-size:30px;margin-bottom:4px}
 }
-@media (prefers-reduced-motion:reduce){.ov .tag,.toast.show{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.boot{transition:none}}
 </style>
 </head>
 <body>
 <div class="device">
 
-  <!-- Monitor / ekran -->
   <section class="monitor">
     <div class="bezel">
-      <div class="lcd" id="lcd">
-        <div class="hud" aria-live="polite">
-          <span>OCHKO <b id="mSc">0000</b></span>
-          <span>DAR <b id="mLv">1</b></span>
-          <span>REK <b id="mHi">0000</b></span>
+      <div class="lcd">
+        <div class="bar" aria-hidden="true">
+          <span class="sig"><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:19px"></i></span>
+          <span id="clock">12:00</span>
+          <span class="bat"><i></i><i></i><i></i></span>
         </div>
-        <div class="stage" id="stage">
-          <canvas id="cv" aria-label="O'yin maydoni"></canvas>
-          <div class="toast" id="toast"></div>
-          <div class="ov" id="ov"></div>
+        <h1 class="title">O'YINLAR</h1>
+        <ul class="list" id="list" aria-label="O'yinlar ro'yxati"></ul>
+        <div class="soft">
+          <span class="d">↑↓ tanlash · Enter ochish</span><span class="m">2/8 tanlash · 5 ochish</span>
+          <span id="sndLbl">Ovoz: yoqiq</span>
         </div>
+        <div class="boot" id="boot" aria-live="polite"></div>
       </div>
-      <div class="chin"><span>ILONCHA</span><span class="led" id="led" title="Ovoz holati"></span></div>
+      <div class="chin"><span>RETRO</span><span class="led" id="led" title="Ovoz holati"></span></div>
     </div>
     <div class="stand"></div><div class="base"></div>
   </section>
 
-  <!-- Yon panel: faqat kompyuter rejimida -->
+  <!-- Yon panel: kompyuter rejimi -->
   <aside class="panel">
-    <div class="mini">
-      <div class="row"><span>OCHKO</span><span class="v" id="sc">0000</span></div>
-      <div class="row"><span>REKORD</span><span class="v" id="hi">0000</span></div>
-      <div class="row"><span>DARAJA</span><span class="v" id="lv">1</span></div>
-      <div class="meter" id="meter" aria-hidden="true"></div>
-      <div class="state" id="st">Holat: menyu</div>
-    </div>
+    <div class="mini" id="recs"></div>
     <div class="pbtns">
-      <button class="pb" id="bPause">Pauza</button>
+      <button class="pb" id="bOpen">Ochish</button>
       <button class="pb" id="bSnd">Ovoz</button>
-      <button class="pb" id="bMenu">Menyu</button>
     </div>
     <h3>Boshqaruv</h3>
     <ul class="keys">
-      <li>Harakat <span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></span></li>
-      <li>yoki <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></li>
-      <li>Pauza <span><kbd>Space</kbd></span></li>
-      <li>Boshlash / tanlash <span><kbd>Enter</kbd></span></li>
-      <li>Menyu <span><kbd>Esc</kbd></span></li>
-      <li>Qaytadan <span><kbd>R</kbd></span></li>
+      <li>Tanlash <span><kbd>↑</kbd><kbd>↓</kbd></span></li>
+      <li>Ochish <span><kbd>Enter</kbd></span></li>
+      <li>Tezkor ochish <span><kbd>1</kbd><kbd>2</kbd></span></li>
       <li>Ovoz <span><kbd>M</kbd></span></li>
     </ul>
-    <h3>Qoidalar</h3>
-    <p class="rules">Har ovqat +10 ochko. Har 50 ochkoda daraja va tezlik oshadi. Devorga yoki o'ziga urilsa, o'yin tugaydi.</p>
+    <h3>To'plam haqida</h3>
+    <p class="rules">Knopkali telefon uslubidagi o'yinlar. O'yin ichida menyudan "Chiqish" yoki Esc - shu menyuga qaytaradi. Rekordlar har bir o'yinda alohida saqlanadi.</p>
   </aside>
 
-  <!-- Knopkali telefon klaviaturasi: faqat telefon rejimida -->
+  <!-- Telefon klaviaturasi -->
   <nav class="pad" id="pad" aria-label="Telefon klaviaturasi">
     <button class="key" data-k="1"><span class="n">1</span><span class="s">&nbsp;</span></button>
     <button class="key act" data-k="2" aria-label="Tepaga"><span class="n">2</span><span class="s">▲</span></button>
     <button class="key" data-k="3"><span class="n">3</span><span class="s">&nbsp;</span></button>
-    <button class="key act" data-k="4" aria-label="Chapga"><span class="n">4</span><span class="s">◀</span></button>
-    <button class="key ok" data-k="5" aria-label="Pauza yoki OK"><span class="n">5</span><span class="s">OK</span></button>
-    <button class="key act" data-k="6" aria-label="O'ngga"><span class="n">6</span><span class="s">▶</span></button>
+    <button class="key act" data-k="4" aria-label="Tepaga"><span class="n">4</span><span class="s">◀</span></button>
+    <button class="key ok" data-k="5" aria-label="Ochish"><span class="n">5</span><span class="s">OK</span></button>
+    <button class="key act" data-k="6" aria-label="Pastga"><span class="n">6</span><span class="s">▶</span></button>
     <button class="key" data-k="7"><span class="n">7</span><span class="s">&nbsp;</span></button>
     <button class="key act" data-k="8" aria-label="Pastga"><span class="n">8</span><span class="s">▼</span></button>
     <button class="key" data-k="9"><span class="n">9</span><span class="s">&nbsp;</span></button>
     <button class="key" data-k="*" aria-label="Ovoz"><span class="n">*</span><span class="s">ovoz</span></button>
-    <button class="key" data-k="0" aria-label="Qaytadan"><span class="n">0</span><span class="s">qayta</span></button>
-    <button class="key" data-k="#" aria-label="Menyu"><span class="n">#</span><span class="s">menyu</span></button>
+    <button class="key" data-k="0"><span class="n">0</span><span class="s">&nbsp;</span></button>
+    <button class="key" data-k="#"><span class="n">#</span><span class="s">&nbsp;</span></button>
   </nav>
 </div>
 
 <script>
 {
 /* =========================================================
-   1. Yordamchilar, sozlamalar va saqlash (localStorage)
+   1. O'yinlar ro'yxati
+   Yangi o'yin qo'shish uchun shu massivga bitta yozuv qo'shing.
    ========================================================= */
-const $ = s => document.querySelector(s);
-const cv = $('#cv'), ctx = cv.getContext('2d');
-const stage = $('#stage'), ov = $('#ov'), toastEl = $('#toast');
-const COL = { bg: '#a9bf6b', px: '#1f2b12', ghost: 'rgba(31,43,18,.07)' };
-
-const DIRS = { up:{x:0,y:-1}, down:{x:0,y:1}, left:{x:-1,y:0}, right:{x:1,y:0} };
-const OPP  = { up:'down', down:'up', left:'right', right:'left' };
-const SPEEDS = [ {n:'Sekin', ms:190}, {n:"O'rta", ms:150}, {n:'Tez', ms:115} ];
-const KEY = { rec:'iloncha.rekordlar', set:'iloncha.sozlamalar', save:'iloncha.saqlangan' };
-
-// localStorage bo'lmasligi yoki xato berishi mumkin - shuning uchun try/catch
-const store = {
-  get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
-  del(k){ try { localStorage.removeItem(k); } catch {} }
-};
-
-let records = store.get(KEY.rec, []);
-if (!Array.isArray(records)) records = [];
-const settings = Object.assign({ sound:true, speed:1, vibro:true }, store.get(KEY.set, {}));
-const saveSettings = () => store.set(KEY.set, settings);
-const best = () => records.length ? records[0].s : 0;
-const pad4 = n => String(n).padStart(4, '0');
-const isMobile = () => innerWidth <= 900;
+const GAMES = [
+  { id:'iloncha', name:'Iloncha', desc:"Ovqat ye, uzayib bor", url:'iloncha/', rec:'iloncha.rekordlar',
+    icon:['........','.xxxxx..','.x...x..','.x...x.o','.x...xxx','.x......','.xxxxxx.','........'] },
+  { id:'devor', name:'Devor', desc:"G'ishtlardan devor qur", url:'devor/', rec:'devor.rekordlar',
+    icon:['........','..xxx...','...x....','........','xx.xxxx.','xxxx.xxx','xx.xxxxx','xxxxx.xx'] }
+];
 
 /* =========================================================
-   2. 8-bit tovushlar (Web Audio API)
+   2. Saqlash, ovoz, vibratsiya
    ========================================================= */
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const settings = Object.assign({ sound:true, last:0 }, store.get('telefon.sozlamalar', {}));
+const save = () => store.set('telefon.sozlamalar', settings);
+
 let ac = null;
-function audio(){
-  if (!settings.sound) return null;
+function tone(f, dur, at = 0, vol = .04){
+  if (!settings.sound) return;
   try {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)();
     if (ac.state === 'suspended') ac.resume();
-  } catch { return null; }
-  return ac;
+    const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'square'; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + .02);
+  } catch {}
 }
-// Bitta qisqa "beep": chastota, davomiylik, to'lqin turi, ixtiyoriy siljish
-function tone(f, dur, { type='square', vol=.05, to=null, at=0 } = {}){
-  const a = audio(); if (!a) return;
-  const t = a.currentTime + at, o = a.createOscillator(), g = a.createGain();
-  o.type = type; o.frequency.setValueAtTime(f, t);
-  if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
-  g.gain.setValueAtTime(vol, t);
-  g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .02);
-}
-const sfx = {
-  nav:   () => tone(880, .04, { vol:.03 }),
-  ok:    () => { tone(660, .05); tone(990, .07, { at:.05 }); },
-  eat:   () => { tone(740, .05); tone(1180, .06, { at:.045 }); },
-  level: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, .09, { at:i*.08 })),
-  pause: () => tone(440, .1, { vol:.04 }),
-  die:   () => { tone(420, .5, { type:'sawtooth', to:60, vol:.06 }); tone(90, .3, { at:.35, vol:.05 }); },
-  key:   () => tone(1320, .025, { vol:.02 })
-};
-// Qisqa vibratsiya (qurilma qo'llasa)
-function vib(p = 12){ if (settings.vibro && navigator.vibrate) try { navigator.vibrate(p); } catch {} }
+const sfx = { nav:() => tone(880, .04), open:() => { tone(660, .05); tone(990, .07, .05); tone(1320, .09, .11); }, key:() => tone(1320, .025, 0, .02) };
+const vib = (p = 10) => { if (navigator.vibrate) try { navigator.vibrate(p); } catch {} };
 
 /* =========================================================
-   3. O'yin holati
+   3. Ro'yxatni chizish va tanlash
    ========================================================= */
-let screen = 'menu';            // menu | records | settings | play | pause | dying | over
-let sel = 0;                    // menyudagi tanlangan qator
-let g = null;                   // joriy o'yin
-let grid = { cols:24, rows:16 }; // o'yin yo'q paytdagi maydon o'lchami
-let cell = 20, dpr = 1;
-let lastOver = null, confirmClear = false;
+const list = $('#list');
+let sel = Math.min(Math.max(0, settings.last | 0), GAMES.length - 1);
 
-// Ekran o'lchamiga qarab katakchalar soni (yangi o'yin boshida hisoblanadi)
-function gridFor(w, h){
-  const t = isMobile()
-    ? Math.min(28, Math.max(14, Math.min(w, h) / 17))
-    : Math.min(34, Math.max(18, Math.min(w, h) / 21));
-  return { cols: Math.max(12, Math.floor(w / t)), rows: Math.max(10, Math.floor(h / t)) };
+list.innerHTML = GAMES.map((g, i) => `
+  <li><button class="game" data-i="${i}" aria-label="${g.name}: ${g.desc}">
+    <span class="ico" aria-hidden="true">${g.icon.join('').split('').map(c => `<i class="${c === '.' ? 'o' : ''}"></i>`).join('')}</span>
+    <span><span class="nm">${g.name}</span><span class="ds">${g.desc}</span></span>
+    <span class="no">${i + 1}</span>
+  </button></li>`).join('');
+const items = [...list.querySelectorAll('.game')];
+
+function paint(){
+  items.forEach((b, i) => b.classList.toggle('sel', i === sel));
+  items[sel].scrollIntoView({ block:'nearest' });
 }
+function move(d){ sel = (sel + d + GAMES.length) % GAMES.length; sfx.nav(); paint(); }
 
-// Oldingi sessiyada pauzada qolgan o'yinni tiklash
-(function restore(){
-  const s = store.get(KEY.save, null);
-  if (s && Array.isArray(s.snake) && s.snake.length && s.cols && s.rows && DIRS[s.dir])
-    g = { ...s, queue:[], acc:0, alive:true };
-})();
-
-function saveGame(){
-  if (!g || !g.alive) return store.del(KEY.save);
-  const { cols, rows, snake, dir, food, score, level } = g;
-  store.set(KEY.save, { cols, rows, snake, dir, food, score, level });
+// O'yinni ochish: qisqa "yuklanish" ekrani, so'ng o'yin sahifasi
+let opening = false;
+function open(i = sel){
+  if (opening) return;
+  opening = true; sel = i; settings.last = i; save(); paint();
+  sfx.open(); vib(20);
+  const boot = $('#boot'); boot.textContent = GAMES[i].name.toUpperCase() + '...'; boot.classList.add('on');
+  setTimeout(() => { location.href = GAMES[i].url; }, 380);
 }
+// Orqaga qaytilganda (bfcache) ekranni tiklash
+addEventListener('pageshow', () => { opening = false; $('#boot').classList.remove('on'); recs(); });
 
-function newGame(){
-  const { clientWidth:w, clientHeight:h } = stage;
-  const { cols, rows } = gridFor(w, h);
-  const y = Math.floor(rows / 2), x = Math.floor(cols / 3);
-  g = {
-    cols, rows, dir:'right', queue:[], food:null, score:0, level:1, acc:0, alive:true, dieT:0,
-    snake: [ {x, y}, {x:x-1, y}, {x:x-2, y}, {x:x-3, y} ]
-  };
-  placeFood();
-  store.del(KEY.save);
-  sfx.ok();
-  setScreen('play');
-  fit();
-}
-
-// Ovqatni bo'sh katakka joylash; bo'sh joy qolmasa - false
-function placeFood(){
-  const busy = new Set(g.snake.map(p => p.x + ',' + p.y)), free = [];
-  for (let y = 0; y < g.rows; y++) for (let x = 0; x < g.cols; x++)
-    if (!busy.has(x + ',' + y)) free.push({ x, y });
-  g.food = free.length ? free[Math.floor(Math.random() * free.length)] : null;
-  return !!g.food;
-}
-
-// Tezlik: boshlang'ich sozlama, har darajada ~12% tezlashadi
-const interval = () => Math.max(55, SPEEDS[settings.speed].ms * Math.pow(.88, g.level - 1));
-
-// Burilish: navbatdagi oxirgi yo'nalishga teskari yoki bir xil bo'lsa e'tiborsiz
-function turn(d){
-  const last = g.queue.length ? g.queue[g.queue.length - 1] : g.dir;
-  if (d === last || d === OPP[last]) return;
-  if (g.queue.length < 3) g.queue.push(d);
-}
-
-// Bir qadam: harakat, to'qnashuv, ovqat
-function step(){
-  if (g.queue.length) g.dir = g.queue.shift();
-  const d = DIRS[g.dir], h = g.snake[0], n = { x:h.x + d.x, y:h.y + d.y };
-  const eat = g.food && n.x === g.food.x && n.y === g.food.y;
-  const body = eat ? g.snake : g.snake.slice(0, -1); // dum shu qadamda bo'shaydi
-  if (n.x < 0 || n.y < 0 || n.x >= g.cols || n.y >= g.rows || body.some(p => p.x === n.x && p.y === n.y))
-    return die();
-  g.snake.unshift(n);
-  if (eat){
-    g.score += 10; vib(15);
-    const lv = 1 + Math.floor(g.score / 50);
-    if (lv > g.level){ g.level = lv; sfx.level(); toast('DARAJA ' + lv + '!'); }
-    else sfx.eat();
-    if (!placeFood()) return die();     // butun maydon to'ldi
-  } else g.snake.pop();
-  hud();
-}
-
-function die(){
-  g.alive = false; g.dieT = 1100;
-  const isNew = g.score > 0 && g.score > best();
-  lastOver = { score:g.score, level:g.level, isNew };
-  if (g.score > 0){
-    const d = new Date(), dd = String(d.getDate()).padStart(2,'0') + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + d.getFullYear();
-    records.push({ s:g.score, l:g.level, d:dd });
-    records.sort((a, b) => b.s - a.s); records = records.slice(0, 5);
-    store.set(KEY.rec, records);
-  }
-  store.del(KEY.save);
-  sfx.die(); vib([70, 40, 140]);
-  setScreen('dying');
-}
-
-function pause(){ if (screen === 'play'){ sfx.pause(); saveGame(); setScreen('pause'); } }
-function resume(){ if (g && g.alive){ sfx.ok(); g.acc = 0; g.queue = []; setScreen('play'); fit(); } }
-function toMenu(){ if (screen === 'play') saveGame(); setScreen('menu'); }
-function toggleSound(){
-  settings.sound = !settings.sound; saveSettings();
-  if (settings.sound) sfx.ok();
-  hud(); if (screen === 'settings') render();
-}
-
-/* =========================================================
-   4. Sahifalar (menyu, pauza, yakun, rekordlar, sozlamalar)
-   ========================================================= */
-const ART = [ // menyudagi kichik piksel iloncha
-  '...........o','.xxxxxx....o','.x....x....o','.x....xxxx.x','.x.......x..','xx.......xxx'
-];
-const SCREENS = {
-  menu: () => ({
-    head: `<h1>ILONCHA</h1><div class="snakeart" aria-hidden="true">${
-      ART.join('').split('').map(c => `<i class="${c==='x'?'':'o'}"></i>`).join('')}</div>`,
-    items: [
-      { t:"Yangi o'yin", f:newGame },
-      { t:'Davom etish', f:resume, dis: !(g && g.alive) },
-      { t:'Rekordlar',  f:() => setScreen('records') },
-      { t:'Sozlamalar', f:() => setScreen('settings') }
-    ]
-  }),
-  pause: () => ({
-    head: `<h2>PAUZA</h2><p>Ochko: ${pad4(g.score)} · Daraja: ${g.level}</p>`,
-    items: [ { t:'Davom etish', f:resume }, { t:'Qaytadan', f:newGame }, { t:'Menyu', f:toMenu } ]
-  }),
-  over: () => ({
-    head: `<h2>O'YIN TUGADI</h2><p class="big">${pad4(lastOver.score)}</p>
-      ${lastOver.isNew ? '<p><span class="tag">YANGI REKORD!</span></p>' : `<p>Rekord: ${pad4(best())}</p>`}
-      <p>Daraja: ${lastOver.level}</p>`,
-    items: [ { t:"Qayta o'ynash", f:newGame }, { t:'Menyu', f:() => setScreen('menu') } ]
-  }),
-  records: () => ({
-    head: `<h2>REKORDLAR</h2>${records.length
-      ? `<ol class="recs">${records.map((r, i) => `<li><span>${i+1}.</span><span>${pad4(r.s)} · dar. ${r.l}</span><span>${r.d}</span></li>`).join('')}</ol>`
-      : `<p>Hali rekord yo'q.<br>Birinchisini siz qo'ying!</p>`}`,
-    items: [ { t:'Orqaga', f:() => setScreen('menu') } ]
-  }),
-  settings: () => ({
-    head: `<h2>SOZLAMALAR</h2>`,
-    items: [
-      { t:'Ovoz: ' + (settings.sound ? 'yoqiq' : "o'chiq"), f:toggleSound },
-      { t:'Tezlik: ' + SPEEDS[settings.speed].n, f:() => { settings.speed = (settings.speed + 1) % 3; saveSettings(); sfx.nav(); render(); } },
-      { t:'Vibratsiya: ' + (settings.vibro ? 'yoqiq' : "o'chiq"), f:() => { settings.vibro = !settings.vibro; saveSettings(); vib(30); sfx.nav(); render(); } },
-      { t: confirmClear ? 'Ishonchingiz komilmi?' : 'Rekordlarni tozalash', dis: !records.length && !confirmClear,
-        f:() => { if (!confirmClear){ confirmClear = true; sfx.nav(); return render(); }
-                  records = []; store.set(KEY.rec, records); confirmClear = false; sfx.die(); hud(); render(); } },
-      { t:'Orqaga', f:() => setScreen('menu') }
-    ]
-  })
-};
-
-let curItems = [];
-function setScreen(s){
-  if (s !== screen){ screen = s; confirmClear = false; sel = -1; }
-  render(); hud();
-}
-function render(){
-  if (!SCREENS[screen]){ ov.hidden = true; return; }
-  const { head, items } = SCREENS[screen]();
-  curItems = items;
-  if (sel < 0 || !items[sel] || items[sel].dis) sel = items.findIndex(i => !i.dis);
-  ov.hidden = false;
-  ov.innerHTML = head + `<ul class="menu">${items.map((it, i) =>
-      `<li><button class="it${i===sel?' sel':''}" data-i="${i}" ${it.dis?'disabled':''}>${it.t}</button></li>`).join('')}</ul>
-    <p class="hint"><span class="d">↑↓ tanlash · Enter tasdiqlash · Esc orqaga</span><span class="m">2/8 tanlash · 5 OK · # orqaga</span></p>`;
-}
-function move(delta){
-  const n = curItems.length; if (!n) return;
-  let i = sel;
-  for (let k = 0; k < n; k++){ i = (i + delta + n) % n; if (!curItems[i].dis) break; }
-  if (i !== sel){ sel = i; sfx.nav(); render(); }
-}
-function choose(){ const it = curItems[sel]; if (it && !it.dis) it.f(); }
-
-ov.addEventListener('click', e => {
-  const b = e.target.closest('.it'); if (!b || b.disabled) return;
-  sel = +b.dataset.i; choose();
-});
-ov.addEventListener('pointermove', e => {          // sichqoncha bilan tanlash
-  const b = e.target.closest('.it');
-  if (b && !b.disabled && +b.dataset.i !== sel && e.pointerType === 'mouse'){ sel = +b.dataset.i; render(); }
+list.addEventListener('click', e => { const b = e.target.closest('.game'); if (b) open(+b.dataset.i); });
+list.addEventListener('pointermove', e => {
+  const b = e.target.closest('.game');
+  if (b && e.pointerType === 'mouse' && +b.dataset.i !== sel){ sel = +b.dataset.i; paint(); }
 });
 
-/* =========================================================
-   5. Boshqaruv: bitta "act" funksiyasi barcha kiritishlar uchun
-   ========================================================= */
-function act(a){
-  audio(); // birinchi bosishda audio kontekstni ochish
-  if (a === 'sound') return toggleSound();
-  if (screen === 'dying') return;
-  if (screen === 'play'){
-    if (DIRS[a]) turn(a);
-    else if (a === 'ok' || a === 'pause') pause();
-    else if (a === 'back') toMenu();
-    else if (a === 'restart') newGame();
-    return;
-  }
-  // Menyu sahifalari
-  if (a === 'up' || a === 'left') move(-1);
-  else if (a === 'down' || a === 'right') move(1);
-  else if (a === 'ok') choose();
-  else if (a === 'pause') screen === 'pause' ? resume() : choose();
-  else if (a === 'restart' && (screen === 'pause' || screen === 'over')) newGame();
-  else if (a === 'back'){
-    if (screen === 'pause') toMenu();
-    else if (screen !== 'menu'){ sfx.nav(); setScreen('menu'); }
-  }
-}
-
-// Klaviatura (kompyuter)
-const KEYMAP = {
-  ArrowUp:'up', KeyW:'up', Digit2:'up', ArrowDown:'down', KeyS:'down', Digit8:'down',
-  ArrowLeft:'left', KeyA:'left', Digit4:'left', ArrowRight:'right', KeyD:'right', Digit6:'right',
-  Space:'pause', Digit5:'ok', Enter:'ok', NumpadEnter:'ok', Escape:'back', KeyR:'restart', KeyM:'sound'
-};
-addEventListener('keydown', e => {
-  const a = KEYMAP[e.code]; if (!a) return;
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
-  e.preventDefault();
-  if (e.repeat && !DIRS[a]) return;
-  act(a);
-});
-
-// Telefon klaviaturasi
-const PADMAP = { '2':'up', '8':'down', '4':'left', '6':'right', '5':'ok', '*':'sound', '0':'restart', '#':'back' };
-const pad = $('#pad');
-function padPress(btn){
-  btn.classList.add('down'); setTimeout(() => btn.classList.remove('down'), 120);
-  vib(10);
-  const a = PADMAP[btn.dataset.k];
-  if (a) act(a); else { audio(); sfx.key(); }
-}
-pad.addEventListener('pointerdown', e => {
-  const b = e.target.closest('.key'); if (!b) return;
-  e.preventDefault(); padPress(b);
-});
-pad.addEventListener('click', e => {             // klaviatura orqali (Enter) faollashtirilganda
-  const b = e.target.closest('.key'); if (b && e.detail === 0) padPress(b);
-});
-pad.addEventListener('contextmenu', e => e.preventDefault());
-
-// Barmoq bilan surish (swipe) - ekran ustida
-let sw = null;
-stage.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') sw = { x:e.clientX, y:e.clientY }; });
-stage.addEventListener('pointermove', e => {
-  if (!sw) return;
-  const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
-  if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
-  const d = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
-  if (screen === 'play') act(d);
-  else if (d === 'up' || d === 'down') act(d);
-  sw = { x:e.clientX, y:e.clientY };              // ketma-ket surishlarga ruxsat
-});
-['pointerup','pointercancel','pointerleave'].forEach(t => stage.addEventListener(t, () => sw = null));
-
-// Kattalashtirish (zoom) va sahifa aylanishini to'xtatish
-document.addEventListener('gesturestart', e => e.preventDefault());
-document.addEventListener('dblclick', e => e.preventDefault());
-document.addEventListener('touchmove', e => { if (e.touches.length > 1 || !e.target.closest('.panel')) e.preventDefault(); }, { passive:false });
-
-// Yon panel tugmalari
-$('#bPause').onclick = () => screen === 'play' ? act('pause') : screen === 'pause' ? resume() : (!g || !g.alive) ? newGame() : resume();
-$('#bSnd').onclick = () => act('sound');
-$('#bMenu').onclick = () => act('back');
-
-// Oyna yashirilsa yoki fokus yo'qolsa - avtomatik pauza
-document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
-addEventListener('blur', pause);
-
-/* =========================================================
-   6. HUD (ochko, rekord, daraja) va xabarlar
-   ========================================================= */
-const meter = $('#meter');
-meter.innerHTML = '<i></i>'.repeat(10);
-function hud(){
-  const sc = g ? g.score : 0, lv = g ? g.level : 1, hi = Math.max(best(), g && g.alive ? g.score : 0);
-  $('#sc').textContent = $('#mSc').textContent = pad4(sc);
-  $('#hi').textContent = $('#mHi').textContent = pad4(hi);
-  $('#lv').textContent = $('#mLv').textContent = lv;
-  [...meter.children].forEach((b, i) => b.classList.toggle('on', i < Math.min(10, lv)));
-  const names = { menu:'menyu', records:'rekordlar', settings:'sozlamalar', play:"o'yin", pause:'pauza', dying:"o'yin tugadi", over:"o'yin tugadi" };
-  $('#st').textContent = 'Holat: ' + names[screen] + ' · Ovoz: ' + (settings.sound ? 'yoqiq' : "o'chiq");
-  $('#bPause').textContent = screen === 'play' ? 'Pauza' : (g && g.alive ? 'Davom' : 'Start');
+function toggleSound(){ settings.sound = !settings.sound; save(); sfx.nav(); soundUI(); }
+function soundUI(){
+  $('#sndLbl').textContent = 'Ovoz: ' + (settings.sound ? 'yoqiq' : "o'chiq");
   $('#bSnd').textContent = settings.sound ? 'Ovoz ✓' : 'Ovoz ✕';
   $('#led').classList.toggle('off', !settings.sound);
 }
-function toast(t){
-  toastEl.textContent = t; toastEl.classList.remove('show');
-  void toastEl.offsetWidth; toastEl.classList.add('show');
-}
 
 /* =========================================================
-   7. Moslashuvchan o'lcham va chizish (Canvas)
+   4. Boshqaruv: klaviatura va telefon tugmalari
    ========================================================= */
-function fit(){
-  const w = stage.clientWidth, h = stage.clientHeight;
-  if (!w || !h) return;
-  if (!g) grid = gridFor(w, h);
-  const { cols, rows } = g || grid;
-  cell = Math.max(4, Math.floor(Math.min(w / cols, h / rows)));
-  dpr = Math.min(3, window.devicePixelRatio || 1);
-  cv.style.width = cols * cell + 'px'; cv.style.height = rows * cell + 'px';
-  cv.width = cols * cell * dpr; cv.height = rows * cell * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.imageSmoothingEnabled = false;
-}
-new ResizeObserver(fit).observe(stage);
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.code;
+  if (['ArrowUp','KeyW','ArrowLeft','KeyA'].includes(k)) move(-1);
+  else if (['ArrowDown','KeyS','ArrowRight','KeyD'].includes(k)) move(1);
+  else if (['Enter','NumpadEnter','Space','Digit5'].includes(k)) open();
+  else if (k === 'KeyM') toggleSound();
+  else if (/^Digit[1-9]$/.test(k) && GAMES[+k.slice(5) - 1]) open(+k.slice(5) - 1);
+  else return;
+  e.preventDefault();
+});
 
-// Katak ichidagi kichik "sub-piksel" naqsh (4x4) chizish
-function sprite(x, y, rows){
-  const s = cell / 4, gp = Math.max(.5, s * .12);
-  rows.forEach((r, j) => [...r].forEach((c, i) => {
-    if (c === '1') ctx.fillRect(x * cell + i * s + gp, y * cell + j * s + gp, s - gp * 2, s - gp * 2);
-  }));
-}
-const FOOD = ['0110', '1111', '1111', '0110'];
-const FOOD2 = ['0110', '1001', '1001', '0110'];
+const PAD = { '2':() => move(-1), '4':() => move(-1), '8':() => move(1), '6':() => move(1), '5':() => open(), '*':toggleSound };
+$('#pad').addEventListener('pointerdown', e => {
+  const b = e.target.closest('.key'); if (!b) return;
+  e.preventDefault(); b.classList.add('down'); setTimeout(() => b.classList.remove('down'), 120); vib();
+  (PAD[b.dataset.k] || sfx.key)();
+});
+$('#pad').addEventListener('contextmenu', e => e.preventDefault());
+$('#bOpen').onclick = () => open();
+$('#bSnd').onclick = toggleSound;
 
-function draw(now){
-  const { cols, rows } = g || grid;
-  const W = cols * cell, H = rows * cell, gp = Math.max(1, Math.round(cell * .08));
-  ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, W, H);
-  // "o'chiq" LCD piksellari (ghosting)
-  ctx.fillStyle = COL.ghost;
-  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++)
-    ctx.fillRect(x * cell + gp, y * cell + gp, cell - gp * 2, cell - gp * 2);
-  // Devor chizig'i
-  ctx.strokeStyle = COL.px; ctx.lineWidth = 2; ctx.strokeRect(1, 1, W - 2, H - 2);
-  if (!g) return;
-
-  ctx.fillStyle = COL.px;
-  // Ovqat: sekin "puls"
-  if (g.food) sprite(g.food.x, g.food.y, Math.floor(now / 400) % 2 ? FOOD : FOOD2);
-
-  // O'lim paytida iloncha miltillaydi
-  if (screen === 'dying' && Math.floor(g.dieT / 140) % 2) return;
-  g.snake.forEach((p, i) => {
-    const inset = i === g.snake.length - 1 && i > 0 ? gp * 2 : gp; // dum biroz ingichka
-    ctx.fillRect(p.x * cell + inset, p.y * cell + inset, cell - inset * 2, cell - inset * 2);
-  });
-  // Bosh: yo'nalish bo'yicha ko'zlar
-  const h = g.snake[0], d = DIRS[g.dir], e = Math.max(2, Math.round(cell / 5));
-  const cx = h.x * cell + cell / 2, cy = h.y * cell + cell / 2;
-  ctx.fillStyle = COL.bg;
-  const fx = d.x * cell * .18, fy = d.y * cell * .18, sx = d.y * cell * .2, sy = d.x * cell * .2;
-  ctx.fillRect(cx + fx + sx - e / 2, cy + fy + sy - e / 2, e, e);
-  ctx.fillRect(cx + fx - sx - e / 2, cy + fy - sy - e / 2, e, e);
-}
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('dblclick', e => e.preventDefault());
+document.addEventListener('touchmove', e => { if (e.touches.length > 1 || !e.target.closest('.panel,.list')) e.preventDefault(); }, { passive:false });
 
 /* =========================================================
-   8. Asosiy sikl (requestAnimationFrame)
+   5. Soat va rekordlar paneli
    ========================================================= */
-let last = performance.now();
-function loop(now){
-  const dt = Math.min(250, now - last); last = now;
-  if (screen === 'play'){
-    g.acc += dt;
-    let iv = interval();
-    while (g.acc >= iv && screen === 'play'){ g.acc -= iv; step(); iv = interval(); }
-  } else if (screen === 'dying'){
-    g.dieT -= dt;
-    if (g.dieT <= 0){ g.dieT = 0; setScreen('over'); }
-  }
-  draw(now);
-  requestAnimationFrame(loop);
+function clock(){ const d = new Date(); $('#clock').textContent = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); }
+function recs(){
+  $('#recs').innerHTML = '<div class="row"><span>REKORDLAR</span><span></span></div>' + GAMES.map(g => {
+    const r = store.get(g.rec, []);
+    const best = Array.isArray(r) && r.length ? r[0].s : 0;
+    return `<div class="row"><span>${g.name.toUpperCase()}</span><span class="v">${String(best).padStart(4,'0')}</span></div>`;
+  }).join('');
 }
+clock(); setInterval(clock, 10000);
+recs(); paint();
+soundUI();
 
-/* ---------- Ishga tushirish ---------- */
-fit(); hud(); render();
-requestAnimationFrame(loop);
-
-/* PWA: service worker (faqat http/https da; sinov iframe'larida xato bersa e'tiborsiz) */
+/* PWA: service worker (faqat http/https) */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }

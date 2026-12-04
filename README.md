@@ -1,29 +1,38 @@
 # snakegame
 
-**Iloncha** — eski knopkali telefonlardagi Snake o'yini, retro LCD uslubida. Bitta HTML fayl (HTML, CSS, JavaScript, Canvas), tashqi kutubxonalarsiz. PWA: telefon yoki kompyuterga ilova qilib o'rnatish mumkin va internetsiz ham ishlaydi.
+**Retro o'yinlar** — knopkali telefon uslubidagi o'yinlar to'plami. Ochilganda telefonning "O'YINLAR" menyusi chiqadi, undan o'yin tanlanadi. Hammasi oddiy HTML, CSS, JavaScript va Canvas'da yozilgan, tashqi kutubxonalarsiz.
+
+To'plam PWA sifatida ishlaydi: telefon yoki kompyuterga ilova qilib o'rnatish mumkin, internetsiz ham ochiladi.
+
+## O'yinlar
+
+| O'yin | Papka | Qisqacha |
+|---|---|---|
+| Iloncha | `iloncha/` | Iloncha ovqat yeb uzayadi. Har ovqat +10 ochko, har 50 ochkoda tezlik oshadi. |
+| Devor | `devor/` | Tushayotgan g'ishtlardan to'liq qator yig'iladi. 2-darajadan boshlab bomba g'isht 3x3 maydonni portlatadi. |
 
 ## Boshqaruv
 
-| Kompyuter | Telefon | Amal |
-|---|---|---|
-| ↑ ↓ ← → yoki W A S D | 2 8 4 6 yoki ekranni surish | Harakat |
-| Space | 5 | Pauza |
-| Enter | 5 | Boshlash / tanlash |
-| Esc | # | Menyu |
-| R | 0 | Qaytadan |
-| M | * | Ovoz |
+**Telefon menyusi:**
+- Kompyuterda: ↑ ↓ — tanlash, Enter — ochish, 1 / 2 — tezkor ochish.
+- Telefonda: 2 / 8 — tanlash, 5 — ochish.
 
-## Qoidalar
-
-- Har ovqat +10 ochko.
-- Har 50 ochkoda daraja va tezlik oshadi.
-- Devorga yoki o'ziga urilsa, o'yin tugaydi.
+**O'yinlar ichida:**
+- Har bir o'yinning boshqaruvi uning yon panelida va telefon klaviaturasida yozilgan.
+- O'yin menyusidagi "Chiqish" yoki Esc / # tugmasi telefon menyusiga qaytaradi.
 
 ## Fayllar
 
-- `index.html` — o'yinning o'zi.
-- `manifest.json`, `sw.js`, `icons/` — PWA (o'rnatish va offline ishlash).
+- `index.html` — telefon menyusi (o'yinlar ro'yxati).
+- `iloncha/index.html`, `devor/index.html` — o'yinlar.
+- `manifest.json`, `sw.js`, `icons/` — umumiy PWA. `sw.js` dagi `CACHE` raqamini har yangilanishda oshiring.
 - `vercel.json` — Vercel uchun sarlavhalar.
+
+## Yangi o'yin qo'shish
+
+1. O'yinni yangi papkaga joylang, masalan `yangi/index.html`.
+2. `index.html` dagi `GAMES` massiviga yozuv qo'shing.
+3. `sw.js` dagi `SHELL` ro'yxatiga sahifani qo'shing va `CACHE` raqamini oshiring.
 
 ## Ishga tushirish
 
