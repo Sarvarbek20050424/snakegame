@@ -232,6 +232,8 @@ kbd{display:inline-block;min-width:28px;padding:1px 7px;margin-left:3px;text-ali
   </nav>
 </div>
 
+<!-- Umumiy 8-bit musiqa (to'plam uchun bitta fayl) -->
+<script src="../music.js"></script>
 <script>
 {
 /* =========================================================
@@ -629,6 +631,7 @@ const SCREENS = {
     head:`<h2>SOZLAMALAR</h2>`,
     items:[
       { t:'Ovoz: ' + (settings.sound ? 'yoqiq' : "o'chiq"), f:toggleSound },
+      { t:'Musiqa: ' + (window.RetroMusic && RetroMusic.enabled() ? 'yoqiq' : "o'chiq"), f:() => { if (window.RetroMusic) RetroMusic.toggle(); sfx.nav(); render(); } },
       { t:'Vibratsiya: ' + (settings.vibro ? 'yoqiq' : "o'chiq"), f:() => { settings.vibro = !settings.vibro; saveSettings(); vib(30); sfx.nav(); render(); } },
       { t: confirmClear ? 'Ishonchingiz komilmi?' : 'Natijalarni tozalash', dis:!records.length && unlocked <= 1 && !confirmClear,
         f:() => { if (!confirmClear){ confirmClear = true; sfx.nav(); return render(); }
@@ -933,6 +936,9 @@ function loop(now){
 
 fit(); hud(); render();
 requestAnimationFrame(loop);
+
+/* Musiqa: faqat o'yin jarayonida chalinadi; pauza, menyu va o'yin tugaganda to'xtaydi */
+if (window.RetroMusic) RetroMusic.attach({ tracks:['sakrash', 'kankan'], playing:() => screen === 'play', sound:() => settings.sound });
 
 /* PWA: to'plamning umumiy service worker'i */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {

@@ -23,6 +23,18 @@ To'plam PWA sifatida ishlaydi: telefon yoki kompyuterga ilova qilib o'rnatish mu
 
 **Menyu musiqasi:** telefon menyusida eski qo'ng'iroq kuylari uslubidagi bir ovozli 8-bit musiqa yangraydi (Web Audio, fayl yuklanmaydi). Kuylar: Betxoven "Elizaga", Motsart "Turk marshi", Grig "Tog' qiroli saroyida" (mualliflik muddati tugagan asarlar, o'zimizning moslashtirishimiz) va o'zimizning "Retro" kuyi. Har kuy ikki marta chalinib, keyingisiga o'tadi. Brauzer qoidasiga ko'ra musiqa birinchi tugma bosilgandan keyin boshlanadi; o'yin ochilganda to'xtaydi.
 
+**O'yinlar ichidagi musiqa:** har o'yinning o'z kuylari bor va ular faqat o'yin jarayonida chalinadi (pauza, menyu va o'yin tugaganda to'xtaydi, davom ettirilganda to'xtagan joyidan davom etadi). Musiqa o'yin tovushlaridan pastroq.
+
+| O'yin | Kuylar |
+|---|---|
+| Iloncha | Retro, Turk marshi |
+| Devor | Turk marshi, Qadam |
+| Koptok | Sakrash, Kan-kan (Offenbax) |
+| Jangchi kema | Jang, Retro; boshliq kelganda — tezlashgan "Tog' qiroli saroyida" |
+| Mina qidiruvchi | Qadam, Elizaga |
+
+Musiqani o'chirish: o'yin sozlamalaridagi "Musiqa" bandi yoki N tugmasi. Sozlama telefon menyusi bilan umumiy. Kuylar `music.js` da (barcha o'yinlar uchun bitta fayl).
+
 **O'yinlar ichida:**
 - Har bir o'yinning boshqaruvi uning yon panelida va telefon klaviaturasida yozilgan.
 - O'yin menyusidagi "Chiqish" yoki Esc / # tugmasi telefon menyusiga qaytaradi.
@@ -31,6 +43,7 @@ To'plam PWA sifatida ishlaydi: telefon yoki kompyuterga ilova qilib o'rnatish mu
 
 - `index.html` — telefon menyusi (o'yinlar ro'yxati).
 - `iloncha/index.html`, `devor/index.html`, `koptok/index.html`, `kema/index.html`, `mina/index.html` — o'yinlar.
+- `music.js` — o'yinlar ichidagi umumiy 8-bit musiqa.
 - `manifest.json`, `sw.js`, `icons/` — umumiy PWA. `sw.js` dagi `CACHE` raqamini har yangilanishda oshiring.
 - `vercel.json` — Vercel uchun sarlavhalar.
 
