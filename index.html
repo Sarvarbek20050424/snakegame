@@ -167,6 +167,31 @@ kbd{display:inline-block;min-width:28px;padding:1px 7px;margin-left:3px;text-ali
   .key .n{font-size:26px}
   .title{font-size:30px;margin-bottom:4px}
 }
+/* ---------- Fikr bildirish oynasi (LCD ichida) ---------- */
+.fb{position:absolute;inset:0;z-index:3;display:none;padding:10px 14px 12px;overflow-y:auto;overscroll-behavior:contain;
+  background:radial-gradient(130% 110% at 30% 20%,var(--lcd-hi),var(--lcd) 55%,var(--lcd-lo))}
+.fb.on{display:block}
+.fb .in{width:min(640px,100%);margin:0 auto;display:flex;flex-direction:column;gap:6px}
+.fb h2{margin:0 0 4px;font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1;text-align:center;border-bottom:3px solid var(--px);padding-bottom:6px;letter-spacing:.06em}
+.fb label,.fb .lb{font-size:22px;line-height:1.1}
+.fb .lb small{font-size:18px;opacity:.7}
+.fb select,.fb textarea,.fb input{width:100%;font:inherit;font-size:22px;color:var(--px);background:rgba(255,255,255,.2);border:2px solid var(--px);border-radius:3px;padding:4px 8px;-webkit-user-select:text;user-select:text}
+.fb select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--px) 50%),linear-gradient(135deg,var(--px) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 11px) 55%;background-size:7px 7px;background-repeat:no-repeat;padding-right:32px}
+.fb textarea{min-height:110px;resize:vertical;line-height:1.15}
+.fb ::placeholder{color:rgba(31,43,18,.55)}
+.fb select:focus-visible,.fb textarea:focus-visible,.fb input:focus-visible,.fb button:focus-visible{outline:3px dashed var(--px);outline-offset:2px}
+.stars{display:flex;gap:4px}
+.stars button{border:0;background:transparent;font-size:36px;line-height:1;padding:0 3px;color:var(--px);min-width:44px;min-height:44px}
+.fb .cnt{font-size:17px;opacity:.7;text-align:right;margin-top:-4px}
+.fb .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px}
+.fb .btns button{min-height:48px;border:2px solid var(--px);border-radius:3px;background:transparent;font-size:26px}
+.fb .btns .go{background:var(--px);color:var(--lcd)}
+.fb .btns button:disabled{opacity:.5}
+.fb .st{margin:0;min-height:1.2em;font-size:20px;text-align:center}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.pb.wide{grid-column:span 2}
+.fbmode .pad{display:none}
+@media (max-width:900px){ .fb{padding:8px 10px} .fb textarea{min-height:90px} }
 @media (prefers-reduced-motion:reduce){.boot{transition:none}}
 </style>
 </head>
@@ -188,6 +213,24 @@ kbd{display:inline-block;min-width:28px;padding:1px 7px;margin-left:3px;text-ali
           <span id="sndLbl">Ovoz: yoqiq</span>
         </div>
         <div class="boot" id="boot" aria-live="polite"></div>
+        <!-- Fikr bildirish: xabar serverdagi funksiya orqali Telegram botga boradi -->
+        <form class="fb" id="fb" novalidate aria-labelledby="fbT">
+          <div class="in">
+            <h2 id="fbT">FIKR BILDIRISH</h2>
+            <label for="fbGame">Qaysi o'yin haqida?</label>
+            <select id="fbGame"></select>
+            <span class="lb" id="fbStarsL">Baho <small>(ixtiyoriy)</small></span>
+            <div class="stars" id="fbStars" role="group" aria-labelledby="fbStarsL"></div>
+            <label for="fbText">Fikringiz</label>
+            <textarea id="fbText" maxlength="1000" placeholder="Taklif, topgan xato yoki shunchaki fikringiz..."></textarea>
+            <div class="cnt" id="fbCnt">0/1000</div>
+            <label for="fbName">Ism yoki Telegram <small>(javob olish uchun, ixtiyoriy)</small></label>
+            <input id="fbName" maxlength="60" autocomplete="nickname" placeholder="@username">
+            <input class="hp" id="fbWeb" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="st" id="fbSt" role="status" aria-live="polite"></p>
+            <div class="btns"><button type="button" id="fbBack">Orqaga</button><button type="submit" class="go" id="fbGo">Yuborish</button></div>
+          </div>
+        </form>
       </div>
       <div class="chin"><span>RETRO</span><span class="led" id="led" title="Ovoz holati"></span></div>
     </div>
@@ -202,19 +245,21 @@ kbd{display:inline-block;min-width:28px;padding:1px 7px;margin-left:3px;text-ali
       <button class="pb" id="bSnd">Ovoz</button>
       <button class="pb" id="bMus">Musiqa</button>
       <button class="pb" id="bNext">Keyingi kuy</button>
+      <button class="pb wide" id="bFb">✉ Fikr bildirish</button>
     </div>
     <p class="now" id="now">♪ Kuy: —</p>
     <h3>Boshqaruv</h3>
     <ul class="keys">
       <li>Tanlash <span><kbd>↑</kbd><kbd>↓</kbd></span></li>
       <li>Ochish <span><kbd>Enter</kbd></span></li>
-      <li>Tezkor ochish <span><kbd>1</kbd>…<kbd>5</kbd></span></li>
+      <li>Tezkor ochish <span><kbd>1</kbd>…<kbd>6</kbd></span></li>
       <li>Ovoz <span><kbd>M</kbd></span></li>
       <li>Musiqa yoq / o'chir <span><kbd>0</kbd></span></li>
       <li>Keyingi kuy <span><kbd>N</kbd></span></li>
+      <li>Fikr bildirish <span><kbd>F</kbd></span></li>
     </ul>
     <h3>To'plam haqida</h3>
-    <p class="rules">Menyuda eski telefon qo'ng'iroq kuylari uslubidagi 8-bit musiqa yangraydi: klassik asarlar (Betxoven, Motsart, Grig - mualliflik muddati tugagan) va o'zimizning "Retro" kuyi. O'yin ochilganda musiqa to'xtaydi. Knopkali telefon uslubidagi o'yinlar. O'yin ichida menyudan "Chiqish" yoki Esc - shu menyuga qaytaradi. Rekordlar har bir o'yinda alohida saqlanadi.</p>
+    <p class="rules">Menyuda eski telefon qo'ng'iroq kuylari uslubidagi 8-bit musiqa yangraydi: klassik asarlar (Betxoven, Motsart, Grig - mualliflik muddati tugagan) va o'zimizning "Retro" kuyi. O'yin ochilganda musiqa to'xtaydi. Knopkali telefon uslubidagi o'yinlar. O'yin ichida menyudan "Chiqish" yoki Esc - shu menyuga qaytaradi. Rekordlar har bir o'yinda alohida saqlanadi. Taklif yoki topgan xatoingizni ro'yxat oxiridagi "Fikr bildirish" orqali yozing - to'g'ridan-to'g'ri muallifga boradi.</p>
   </aside>
 
   <!-- Telefon klaviaturasi -->
@@ -252,6 +297,9 @@ const GAMES = [
   { id:'mina', name:'Mina qidiruvchi', desc:"Raqamlardan minani top", url:'mina/', rec:'mina.rekordlar',
     icon:['...x....','.x.x.x..','..xxx...','xxx.xxx.','..xxx...','.x.x.x..','...x....','........'] }
 ];
+// Ro'yxat oxiridagi maxsus band: o'yin emas, fikr bildirish oynasi
+const MENU = [...GAMES, { id:'fikr', name:'Fikr bildirish', desc:"Taklif yoki xato haqida yozing",
+  icon:['........','xxxxxxxx','xx....xx','x.x..x.x','x..xx..x','x......x','xxxxxxxx','........'] }];
 
 /* =========================================================
    2. Saqlash, ovoz, vibratsiya
@@ -369,9 +417,9 @@ document.addEventListener('visibilitychange', () => { document.hidden ? stopMusi
    3. Ro'yxatni chizish va tanlash
    ========================================================= */
 const list = $('#list');
-let sel = Math.min(Math.max(0, settings.last | 0), GAMES.length - 1);
+let sel = Math.min(Math.max(0, settings.last | 0), MENU.length - 1);
 
-list.innerHTML = GAMES.map((g, i) => `
+list.innerHTML = MENU.map((g, i) => `
   <li><button class="game" data-i="${i}" aria-label="${g.name}: ${g.desc}">
     <span class="ico" aria-hidden="true">${g.icon.join('').split('').map(c => `<i class="${c === '.' ? 'o' : ''}"></i>`).join('')}</span>
     <span><span class="nm">${g.name}</span><span class="ds">${g.desc}</span></span>
@@ -383,12 +431,13 @@ function paint(){
   items.forEach((b, i) => b.classList.toggle('sel', i === sel));
   items[sel].scrollIntoView({ block:'nearest' });
 }
-function move(d){ sel = (sel + d + GAMES.length) % GAMES.length; sfx.nav(); paint(); }
+function move(d){ sel = (sel + d + MENU.length) % MENU.length; sfx.nav(); paint(); }
 
 // O'yinni ochish: qisqa "yuklanish" ekrani, so'ng o'yin sahifasi
 let opening = false;
 function open(i = sel){
-  if (opening) return;
+  if (opening || fbOpen) return;
+  if (MENU[i].id === 'fikr'){ sel = i; paint(); return openFb(); }
   opening = true; sel = i; settings.last = i; save(); paint();
   stopMusic(.3); sfx.open(); vib(20);
   const boot = $('#boot'); boot.textContent = GAMES[i].name.toUpperCase() + '...'; boot.classList.add('on');
@@ -414,15 +463,21 @@ function soundUI(){
    4. Boshqaruv: klaviatura va telefon tugmalari
    ========================================================= */
 addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.code;
+  if (fbOpen){                                       // forma ochiq: harflar matnga yozilsin, menyu tugmalari ishlamasin
+    if (k === 'Escape'){ e.preventDefault(); closeFb(); }
+    else if (k === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); $('#fb').requestSubmit(); }
+    return;
+  }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (['ArrowUp','KeyW','ArrowLeft','KeyA'].includes(k)) move(-1);
   else if (['ArrowDown','KeyS','ArrowRight','KeyD'].includes(k)) move(1);
   else if (['Enter','NumpadEnter','Space','Digit5'].includes(k)) open();
   else if (k === 'KeyM') toggleSound();
   else if (k === 'Digit0') toggleMusic();
   else if (k === 'KeyN') nextTrack();
-  else if (/^Digit[1-9]$/.test(k) && GAMES[+k.slice(5) - 1]) open(+k.slice(5) - 1);
+  else if (k === 'KeyF') open(MENU.length - 1);
+  else if (/^Digit[1-9]$/.test(k) && MENU[+k.slice(5) - 1]) open(+k.slice(5) - 1);
   else return;
   e.preventDefault();
 });
@@ -438,10 +493,93 @@ $('#bOpen').onclick = () => open();
 $('#bSnd').onclick = toggleSound;
 $('#bMus').onclick = toggleMusic;
 $('#bNext').onclick = nextTrack;
+$('#bFb').onclick = () => open(MENU.length - 1);
 
 document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('dblclick', e => e.preventDefault());
-document.addEventListener('touchmove', e => { if (e.touches.length > 1 || !e.target.closest('.panel,.list')) e.preventDefault(); }, { passive:false });
+document.addEventListener('touchmove', e => { if (e.touches.length > 1 || !e.target.closest('.panel,.list,.fb')) e.preventDefault(); }, { passive:false });
+
+/* =========================================================
+   4b. Fikr bildirish: forma -> /api/fikr -> Telegram bot
+   Internet bo'lmasa fikr qurilmada saqlanib, keyingi safar o'zi yuboriladi.
+   ========================================================= */
+const fb = $('#fb'), fbText = $('#fbText'), fbGo = $('#fbGo'), fbSt = $('#fbSt');
+let fbOpen = false, rating = 0, sending = false;
+$('#fbGame').innerHTML = '<option value="umumiy">Umumiy (butun to\'plam)</option>' + GAMES.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
+const stars = [1, 2, 3, 4, 5].map(n => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-label', n + ' yulduz');
+  b.onclick = () => { rating = rating === n ? 0 : n; sfx.nav(); starsUI(); };
+  $('#fbStars').append(b); return b;
+});
+function starsUI(){ stars.forEach((b, i) => { b.textContent = i < rating ? '★' : '☆'; b.setAttribute('aria-pressed', i < rating); }); }
+const counter = () => { $('#fbCnt').textContent = fbText.value.length + '/1000'; };
+fbText.addEventListener('input', counter);
+
+function openFb(){
+  if (fbOpen) return;
+  fbOpen = true; sfx.open(); vib(15);
+  document.querySelector('.device').classList.add('fbmode');
+  fb.classList.add('on'); fb.scrollTop = 0;
+  if (!fbText.value) fbSt.textContent = '';
+  history.pushState({ fb:1 }, '');                    // telefonning "orqaga" tugmasi formani yopsin
+  if (matchMedia('(pointer:fine)').matches) fbText.focus();
+  else $('#fbGame').focus({ preventScroll:true });
+}
+function closeFb(fromHistory){
+  if (!fbOpen) return;
+  fbOpen = false; sfx.nav();
+  fb.classList.remove('on');
+  document.querySelector('.device').classList.remove('fbmode');
+  if (!fromHistory && history.state && history.state.fb) history.back();
+  paint(); items[sel].focus({ preventScroll:true });
+}
+addEventListener('popstate', () => closeFb(true));
+$('#fbBack').onclick = () => closeFb();
+
+const QKEY = 'telefon.fikrlar';
+async function postFb(item){
+  try {
+    const r = await fetch('api/fikr', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(item) });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.ok) return 'ok';
+    if (r.status === 429) return 'limit';
+    if (r.status === 400) return 'bad';
+    return 'retry';
+  } catch { return 'retry'; }
+}
+// Yuborilmay qolgan fikrlarni qayta jo'natish (ko'pi bilan 5 tasi saqlanadi)
+async function flushQueue(){
+  let q = store.get(QKEY, []);
+  if (!Array.isArray(q) || !q.length || !navigator.onLine) return;
+  while (q.length){
+    const r = await postFb(q[0]);
+    if (r === 'retry' || r === 'limit') break;
+    q.shift(); store.set(QKEY, q);
+  }
+}
+fb.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (sending) return;
+  const text = fbText.value.trim();
+  if (text.length < 3){ fbSt.textContent = 'Iltimos, fikringizni yozing.'; fbText.focus(); return; }
+  const item = { game:$('#fbGame').value, rating, text, name:$('#fbName').value.trim(), web:$('#fbWeb').value };
+  sending = true; fbGo.disabled = true; fbGo.textContent = 'Yuborilmoqda...'; fbSt.textContent = '';
+  const r = await postFb(item);
+  sending = false; fbGo.disabled = false; fbGo.textContent = 'Yuborish';
+  if (r === 'limit'){ fbSt.textContent = "Ko'p yubordingiz - birozdan keyin urinib ko'ring."; return; }
+  if (r === 'bad'){ fbSt.textContent = "Xabarni yuborib bo'lmadi - matnni tekshiring."; return; }
+  if (r === 'retry'){
+    const q = store.get(QKEY, []); q.push(item); store.set(QKEY, q.slice(-5));
+  }
+  fbText.value = ''; rating = 0; starsUI(); counter();
+  fbSt.textContent = r === 'ok' ? 'Rahmat! Fikringiz yuborildi ✓' : "Internet yo'q - fikringiz saqlandi, keyinroq o'zi yuboriladi.";
+  sfx.open(); vib([15, 60, 15]);
+  setTimeout(() => { if (fbOpen && !fbText.value) closeFb(); }, 1800);
+});
+starsUI();
+addEventListener('online', flushQueue);
+setTimeout(flushQueue, 2500);
 
 /* =========================================================
    5. Soat va rekordlar paneli

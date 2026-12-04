@@ -39,11 +39,23 @@ Musiqani o'chirish: o'yin sozlamalaridagi "Musiqa" bandi yoki N tugmasi. Sozlama
 - Har bir o'yinning boshqaruvi uning yon panelida va telefon klaviaturasida yozilgan.
 - O'yin menyusidagi "Chiqish" yoki Esc / # tugmasi telefon menyusiga qaytaradi.
 
+## Fikr bildirish
+
+Telefon menyusi ro'yxatining oxirida "Fikr bildirish" bandi bor (kompyuterda F tugmasi). O'yinchi o'yinni tanlaydi, xohlasa baho qo'yadi va fikrini yozadi. Xabar `api/fikr.js` funksiyasi orqali Telegram botga, u yerdan muallifga boradi. Internet bo'lmasa fikr qurilmada saqlanadi va keyinroq o'zi yuboriladi.
+
+Ishlashi uchun Vercel loyihasining Settings → Environment Variables bo'limida ikkita o'zgaruvchi bo'lishi kerak:
+
+- `TELEGRAM_BOT_TOKEN` — @BotFather bergan token;
+- `TELEGRAM_CHAT_ID` — fikrlar boradigan chat ID.
+
+Token faqat serverda saqlanadi, sahifa kodida ko'rinmaydi. Spamga qarshi yashirin tuzoq maydoni bor, xabar uzunligi va yuborish soni cheklangan.
+
 ## Fayllar
 
 - `index.html` — telefon menyusi (o'yinlar ro'yxati).
 - `iloncha/index.html`, `devor/index.html`, `koptok/index.html`, `kema/index.html`, `mina/index.html` — o'yinlar.
 - `music.js` — o'yinlar ichidagi umumiy 8-bit musiqa.
+- `api/fikr.js` — fikrlarni Telegram botga yuboruvchi server funksiyasi.
 - `manifest.json`, `sw.js`, `icons/` — umumiy PWA. `sw.js` dagi `CACHE` raqamini har yangilanishda oshiring.
 - `vercel.json` — Vercel uchun sarlavhalar.
 

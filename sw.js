@@ -1,6 +1,6 @@
 /* Retro o'yinlar - service worker: butun to'plamni internetsiz ishlatish uchun.
    Fayllar o'zgarganda CACHE nomidagi raqamni oshiring. */
-const CACHE = 'retro-v7';
+const CACHE = 'retro-v8';
 const SHELL = [
   './', './index.html', './manifest.json',
   './iloncha/', './iloncha/index.html',
