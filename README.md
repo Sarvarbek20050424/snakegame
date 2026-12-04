@@ -18,7 +18,10 @@ To'plam PWA sifatida ishlaydi: telefon yoki kompyuterga ilova qilib o'rnatish mu
 
 **Telefon menyusi:**
 - Kompyuterda: ↑ ↓ — tanlash, Enter — ochish, 1 … 5 — tezkor ochish.
-- Telefonda: 2 / 8 — tanlash, 5 — ochish.
+- Telefonda: 2 / 8 — tanlash, 5 — ochish, 0 — musiqani yoqish/o'chirish, # — keyingi kuy, * — ovoz.
+- Kompyuterda musiqa: 0 — yoqish/o'chirish, N — keyingi kuy, M — butun ovoz.
+
+**Menyu musiqasi:** telefon menyusida eski qo'ng'iroq kuylari uslubidagi bir ovozli 8-bit musiqa yangraydi (Web Audio, fayl yuklanmaydi). Kuylar: Betxoven "Elizaga", Motsart "Turk marshi", Grig "Tog' qiroli saroyida" (mualliflik muddati tugagan asarlar, o'zimizning moslashtirishimiz) va o'zimizning "Retro" kuyi. Har kuy ikki marta chalinib, keyingisiga o'tadi. Brauzer qoidasiga ko'ra musiqa birinchi tugma bosilgandan keyin boshlanadi; o'yin ochilganda to'xtaydi.
 
 **O'yinlar ichida:**
 - Har bir o'yinning boshqaruvi uning yon panelida va telefon klaviaturasida yozilgan.

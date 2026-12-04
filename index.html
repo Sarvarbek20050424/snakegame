@@ -116,6 +116,7 @@ button:focus-visible{outline:3px solid #e9f5b8;outline-offset:2px}
 .mini .row:last-child{border:0}
 .mini .v{font-size:30px;line-height:1}
 .pbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.now{margin:-6px 0 0;flex-shrink:0;font-size:18px;color:#a9bf6b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pb{min-height:46px;border-radius:10px;border:0;background:linear-gradient(#4a5146,#2f342c);color:#e5edd3;font-size:20px;box-shadow:0 3px 0 #11130f,inset 0 1px 0 rgba(255,255,255,.15)}
 .pb:active{transform:translateY(2px);box-shadow:0 1px 0 #11130f}
 .panel h3{margin:0;font-weight:400;font-size:24px;color:#a9bf6b}
@@ -199,16 +200,21 @@ kbd{display:inline-block;min-width:28px;padding:1px 7px;margin-left:3px;text-ali
     <div class="pbtns">
       <button class="pb" id="bOpen">Ochish</button>
       <button class="pb" id="bSnd">Ovoz</button>
+      <button class="pb" id="bMus">Musiqa</button>
+      <button class="pb" id="bNext">Keyingi kuy</button>
     </div>
+    <p class="now" id="now">♪ Kuy: —</p>
     <h3>Boshqaruv</h3>
     <ul class="keys">
       <li>Tanlash <span><kbd>↑</kbd><kbd>↓</kbd></span></li>
       <li>Ochish <span><kbd>Enter</kbd></span></li>
       <li>Tezkor ochish <span><kbd>1</kbd>…<kbd>5</kbd></span></li>
       <li>Ovoz <span><kbd>M</kbd></span></li>
+      <li>Musiqa yoq / o'chir <span><kbd>0</kbd></span></li>
+      <li>Keyingi kuy <span><kbd>N</kbd></span></li>
     </ul>
     <h3>To'plam haqida</h3>
-    <p class="rules">Knopkali telefon uslubidagi o'yinlar. O'yin ichida menyudan "Chiqish" yoki Esc - shu menyuga qaytaradi. Rekordlar har bir o'yinda alohida saqlanadi.</p>
+    <p class="rules">Menyuda eski telefon qo'ng'iroq kuylari uslubidagi 8-bit musiqa yangraydi: klassik asarlar (Betxoven, Motsart, Grig - mualliflik muddati tugagan) va o'zimizning "Retro" kuyi. O'yin ochilganda musiqa to'xtaydi. Knopkali telefon uslubidagi o'yinlar. O'yin ichida menyudan "Chiqish" yoki Esc - shu menyuga qaytaradi. Rekordlar har bir o'yinda alohida saqlanadi.</p>
   </aside>
 
   <!-- Telefon klaviaturasi -->
@@ -223,8 +229,8 @@ kbd{display:inline-block;min-width:28px;padding:1px 7px;margin-left:3px;text-ali
     <button class="key act" data-k="8" aria-label="Pastga"><span class="n">8</span><span class="s">▼</span></button>
     <button class="key" data-k="9"><span class="n">9</span><span class="s">&nbsp;</span></button>
     <button class="key" data-k="*" aria-label="Ovoz"><span class="n">*</span><span class="s">ovoz</span></button>
-    <button class="key" data-k="0"><span class="n">0</span><span class="s">&nbsp;</span></button>
-    <button class="key" data-k="#"><span class="n">#</span><span class="s">&nbsp;</span></button>
+    <button class="key" data-k="0" aria-label="Musiqa"><span class="n">0</span><span class="s">musiqa</span></button>
+    <button class="key" data-k="#" aria-label="Keyingi kuy"><span class="n">#</span><span class="s">kuy ▶</span></button>
   </nav>
 </div>
 
@@ -255,7 +261,7 @@ const store = {
   get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
-const settings = Object.assign({ sound:true, last:0 }, store.get('telefon.sozlamalar', {}));
+const settings = Object.assign({ sound:true, music:true, track:0, last:0 }, store.get('telefon.sozlamalar', {}));
 const save = () => store.set('telefon.sozlamalar', settings);
 
 let ac = null;
@@ -272,6 +278,92 @@ function tone(f, dur, at = 0, vol = .04){
 }
 const sfx = { nav:() => tone(880, .04), open:() => { tone(660, .05); tone(990, .07, .05); tone(1320, .09, .11); }, key:() => tone(1320, .025, 0, .02) };
 const vib = (p = 10) => { if (navigator.vibrate) try { navigator.vibrate(p); } catch {} };
+
+/* =========================================================
+   2b. Orqa fon musiqasi: eski telefon qo'ng'iroq kuylari uslubida
+   Bir ovozli (monofonik) 8-bit kuylar. Klassik asarlar - mualliflik
+   muddati tugagan; "Retro" - shu to'plam uchun yozilgan o'z kuyimiz.
+   Yozuv: NOTA/davomiylik (qadamlarda), R - pauza.
+   ========================================================= */
+const TRACKS = [
+  { name:'Elizaga · Betxoven', step:.17, notes:
+    'E5/1 D#5/1 E5/1 D#5/1 E5/1 B4/1 D5/1 C5/1 A4/2 R/1 C4/1 E4/1 A4/1 B4/2 R/1 E4/1 G#4/1 B4/1 C5/2 R/1 E4/1 ' +
+    'E5/1 D#5/1 E5/1 D#5/1 E5/1 B4/1 D5/1 C5/1 A4/2 R/1 C4/1 E4/1 A4/1 B4/2 R/1 E4/1 C5/1 B4/1 A4/4 R/4' },
+  { name:'Turk marshi · Motsart', step:.11, notes:
+    'B4/1 A4/1 G#4/1 A4/1 C5/4 D5/1 C5/1 B4/1 C5/1 E5/4 F5/1 E5/1 D#5/1 E5/1 B5/1 A5/1 G#5/1 A5/1 B5/1 A5/1 G#5/1 A5/1 C6/4 ' +
+    'A5/2 B5/2 C6/2 B5/2 A5/2 G#5/2 A5/2 E5/2 F5/2 D5/2 C5/4 B4/4 A4/4 R/6' },
+  { name:'Tog\' qiroli saroyida · Grig', step:.16, notes:
+    'B4/1 C#5/1 D5/1 E5/1 F#5/1 D5/1 F#5/2 F5/1 C#5/1 F5/2 E5/1 C5/1 E5/2 ' +
+    'B4/1 C#5/1 D5/1 E5/1 F#5/1 D5/1 F#5/1 B5/1 A5/1 F#5/1 D5/1 F#5/1 A5/4 R/3' },
+  { name:'Retro · o\'z kuyimiz', step:.15, notes:
+    'C5/1 E5/1 G5/1 C6/1 B5/1 G5/1 E5/2 A4/1 C5/1 E5/1 A5/1 G5/1 E5/1 C5/2 ' +
+    'F4/1 A4/1 C5/1 F5/1 E5/1 C5/1 A4/2 G4/1 B4/1 D5/1 G5/1 F5/1 D5/1 B4/1 G4/1 C5/4 R/3' }
+];
+const SEMI = { C:-9, D:-7, E:-5, F:-4, G:-2, A:0, B:2 };
+function freq(n){                                   // 'C#5' -> Hz (A4 = 440)
+  const m = /^([A-G])(#?)(\d)$/.exec(n);
+  return 440 * Math.pow(2, (SEMI[m[1]] + (m[2] ? 1 : 0) + (m[3] - 4) * 12) / 12);
+}
+TRACKS.forEach(t => t.seq = t.notes.trim().split(/\s+/).map(x => { const [n, d] = x.split('/'); return { f:n === 'R' ? 0 : freq(n), d:+d }; }));
+
+const music = { on:false, pos:0, next:0, timer:0, loops:0, bus:null };
+function audioCtx(){
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; }
+  catch { return null; }
+}
+function startMusic(){
+  if (music.on || opening || !settings.sound || !settings.music || document.hidden) return;
+  const a = audioCtx(); if (!a) return;
+  music.bus = a.createGain(); music.bus.gain.value = 1; music.bus.connect(a.destination);
+  music.on = true; music.pos = 0; music.loops = 0; music.next = a.currentTime + .12;
+  schedule(); musicUI();
+}
+function stopMusic(fade = .15){
+  if (!music.on) return;
+  music.on = false; clearTimeout(music.timer);
+  try { const t = ac.currentTime; music.bus.gain.setValueAtTime(music.bus.gain.value, t); music.bus.gain.linearRampToValueAtTime(0, t + fade); } catch {}
+  musicUI();
+}
+// Oldinga qarab rejalashtirish: notalar aniq vaqtda chalinadi, taymer kechiksa ham ritm buzilmaydi
+function schedule(){
+  if (!music.on) return;
+  const tr = TRACKS[settings.track % TRACKS.length];
+  while (music.next < ac.currentTime + .2){
+    const n = tr.seq[music.pos], dur = n.d * tr.step;
+    if (n.f){
+      const o = ac.createOscillator(), g = ac.createGain(), t = music.next, len = Math.max(.05, dur * .88);
+      o.type = 'square'; o.frequency.setValueAtTime(n.f, t);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.032, t + .008);
+      g.gain.setValueAtTime(.032, t + len - .03); g.gain.linearRampToValueAtTime(0, t + len);
+      o.connect(g).connect(music.bus); o.start(t); o.stop(t + len + .02);
+    }
+    music.next += dur;
+    if (++music.pos >= tr.seq.length){                 // kuy tugadi: ikki marta chalingach keyingisiga o'tadi
+      music.pos = 0;
+      if (++music.loops >= 2){ music.loops = 0; settings.track = (settings.track + 1) % TRACKS.length; save(); musicUI(); return schedule(); }
+    }
+  }
+  music.timer = setTimeout(schedule, 40);
+}
+function nextTrack(){
+  settings.track = (settings.track + 1) % TRACKS.length; save();
+  if (!settings.music){ settings.music = true; save(); }
+  stopMusic(.05); setTimeout(startMusic, 60); musicUI();
+}
+function toggleMusic(){
+  settings.music = !settings.music; save();
+  settings.music ? startMusic() : stopMusic();
+  musicUI();
+}
+function musicUI(){
+  const name = TRACKS[settings.track % TRACKS.length].name;
+  $('#now').textContent = settings.music && settings.sound ? '♪ ' + name : '♪ Musiqa o\'chiq';
+  $('#bMus').textContent = settings.music ? 'Musiqa ✓' : 'Musiqa ✕';
+  soundUI();
+}
+// Brauzerlar ovozni faqat foydalanuvchi biror tugmani bosgandan keyin ruxsat beradi
+['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => setTimeout(startMusic, 0), { capture:true }));
+document.addEventListener('visibilitychange', () => { document.hidden ? stopMusic(.05) : startMusic(); });
 
 /* =========================================================
    3. Ro'yxatni chizish va tanlash
@@ -298,12 +390,12 @@ let opening = false;
 function open(i = sel){
   if (opening) return;
   opening = true; sel = i; settings.last = i; save(); paint();
-  sfx.open(); vib(20);
+  stopMusic(.3); sfx.open(); vib(20);
   const boot = $('#boot'); boot.textContent = GAMES[i].name.toUpperCase() + '...'; boot.classList.add('on');
   setTimeout(() => { location.href = GAMES[i].url; }, 380);
 }
 // Orqaga qaytilganda (bfcache) ekranni tiklash
-addEventListener('pageshow', () => { opening = false; $('#boot').classList.remove('on'); recs(); });
+addEventListener('pageshow', e => { opening = false; $('#boot').classList.remove('on'); recs(); if (e.persisted){ music.on = false; startMusic(); } });
 
 list.addEventListener('click', e => { const b = e.target.closest('.game'); if (b) open(+b.dataset.i); });
 list.addEventListener('pointermove', e => {
@@ -311,9 +403,9 @@ list.addEventListener('pointermove', e => {
   if (b && e.pointerType === 'mouse' && +b.dataset.i !== sel){ sel = +b.dataset.i; paint(); }
 });
 
-function toggleSound(){ settings.sound = !settings.sound; save(); sfx.nav(); soundUI(); }
+function toggleSound(){ settings.sound = !settings.sound; save(); sfx.nav(); settings.sound ? startMusic() : stopMusic(); musicUI(); }
 function soundUI(){
-  $('#sndLbl').textContent = 'Ovoz: ' + (settings.sound ? 'yoqiq' : "o'chiq");
+  $('#sndLbl').textContent = !settings.sound ? "Ovoz: o'chiq" : music.on ? '♪ ' + TRACKS[settings.track % TRACKS.length].name.split(' · ')[0] : 'Ovoz: yoqiq';
   $('#bSnd').textContent = settings.sound ? 'Ovoz ✓' : 'Ovoz ✕';
   $('#led').classList.toggle('off', !settings.sound);
 }
@@ -328,12 +420,14 @@ addEventListener('keydown', e => {
   else if (['ArrowDown','KeyS','ArrowRight','KeyD'].includes(k)) move(1);
   else if (['Enter','NumpadEnter','Space','Digit5'].includes(k)) open();
   else if (k === 'KeyM') toggleSound();
+  else if (k === 'Digit0') toggleMusic();
+  else if (k === 'KeyN') nextTrack();
   else if (/^Digit[1-9]$/.test(k) && GAMES[+k.slice(5) - 1]) open(+k.slice(5) - 1);
   else return;
   e.preventDefault();
 });
 
-const PAD = { '2':() => move(-1), '4':() => move(-1), '8':() => move(1), '6':() => move(1), '5':() => open(), '*':toggleSound };
+const PAD = { '2':() => move(-1), '4':() => move(-1), '8':() => move(1), '6':() => move(1), '5':() => open(), '*':toggleSound, '0':toggleMusic, '#':nextTrack };
 $('#pad').addEventListener('pointerdown', e => {
   const b = e.target.closest('.key'); if (!b) return;
   e.preventDefault(); b.classList.add('down'); setTimeout(() => b.classList.remove('down'), 120); vib();
@@ -342,6 +436,8 @@ $('#pad').addEventListener('pointerdown', e => {
 $('#pad').addEventListener('contextmenu', e => e.preventDefault());
 $('#bOpen').onclick = () => open();
 $('#bSnd').onclick = toggleSound;
+$('#bMus').onclick = toggleMusic;
+$('#bNext').onclick = nextTrack;
 
 document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('dblclick', e => e.preventDefault());
@@ -360,7 +456,7 @@ function recs(){
 }
 clock(); setInterval(clock, 10000);
 recs(); paint();
-soundUI();
+musicUI();
 
 /* PWA: service worker (faqat http/https) */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
