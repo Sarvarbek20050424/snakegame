@@ -11,11 +11,12 @@ To'plam PWA sifatida ishlaydi: telefon yoki kompyuterga ilova qilib o'rnatish mu
 | Iloncha | `iloncha/` | Iloncha ovqat yeb uzayadi. Har ovqat +10 ochko, har 50 ochkoda tezlik oshadi. |
 | Devor | `devor/` | Tushayotgan g'ishtlardan to'liq qator yig'iladi. 2-darajadan boshlab bomba g'isht 3x3 maydonni portlatadi. |
 | Koptok | `koptok/` | Koptok sakrab tikan va qo'riqchilardan o'tadi, barcha yulduzlarni yig'ib eshikka yetadi. 5 ta daraja, batut va nazorat bayroqlari bor. |
+| Jangchi kema | `kema/` | Pastdagi kema tepadan tushayotgan dushman to'lqinlarini qaytaradi. Har 5-to'lqinda boshliq keladi; qalqon, ikkita o'q va tez o'q sovg'alari bor. |
 
 ## Boshqaruv
 
 **Telefon menyusi:**
-- Kompyuterda: ↑ ↓ — tanlash, Enter — ochish, 1 / 2 / 3 — tezkor ochish.
+- Kompyuterda: ↑ ↓ — tanlash, Enter — ochish, 1 / 2 / 3 / 4 — tezkor ochish.
 - Telefonda: 2 / 8 — tanlash, 5 — ochish.
 
 **O'yinlar ichida:**
@@ -25,7 +26,7 @@ To'plam PWA sifatida ishlaydi: telefon yoki kompyuterga ilova qilib o'rnatish mu
 ## Fayllar
 
 - `index.html` — telefon menyusi (o'yinlar ro'yxati).
-- `iloncha/index.html`, `devor/index.html`, `koptok/index.html` — o'yinlar.
+- `iloncha/index.html`, `devor/index.html`, `koptok/index.html`, `kema/index.html` — o'yinlar.
 - `manifest.json`, `sw.js`, `icons/` — umumiy PWA. `sw.js` dagi `CACHE` raqamini har yangilanishda oshiring.
 - `vercel.json` — Vercel uchun sarlavhalar.
 

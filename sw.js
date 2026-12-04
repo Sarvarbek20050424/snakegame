@@ -1,11 +1,12 @@
 /* Retro o'yinlar - service worker: butun to'plamni internetsiz ishlatish uchun.
    Fayllar o'zgarganda CACHE nomidagi raqamni oshiring. */
-const CACHE = 'retro-v3';
+const CACHE = 'retro-v4';
 const SHELL = [
   './', './index.html', './manifest.json',
   './iloncha/', './iloncha/index.html',
   './devor/', './devor/index.html',
   './koptok/', './koptok/index.html',
+  './kema/', './kema/index.html',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'
 ];
 
